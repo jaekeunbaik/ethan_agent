@@ -1,0 +1,14 @@
+{
+ "topic": "연말정산 미리보기 12월 18일까지",
+ "approved": false,
+ "sources": ["https://www.korea.kr/multi/visualNewsView.do?newsId=148974171", "https://www.hometax.go.kr"],
+ "tags": ["#연말정산", "#미리보기", "#홈택스", "#직장인"],
+ "thread_text": "10월 23일 정책브리핑 안내 기준, 홈택스 연말정산 미리보기는 12월 18일(금)까지 쓸 수 있어요.\n\n1. 홈택스 로그인\n2. 장려금·연말정산·기부금 > 편리한 연말정산\n3. 연말정산 미리보기에서 예상 환급액 확인\n\n결과는 확정 금액이 아니니 참고용으로 보세요.\n\n자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "연말정산 미리보기는 12월 18일까지! 홈택스에서 예상 환급액을 미리 확인해 보세요. 결과는 확정 금액이 아니며 실제와 다를 수 있어요.\n\n#연말정산 #연말정산미리보기 #홈택스 #직장인 #13월의월급 #생활정보",
+ "slides": [
+  { "slideNumber": 1, "type": "COVER", "title": "연말정산 미리보기\n12월 18일까지", "subtitle": "홈택스에서 예상 환급액 확인", "contentLines": ["10월 23일 정책브리핑 안내 기준"] },
+  { "slideNumber": 2, "type": "BODY", "title": "이용 기간과 접속 경로", "contentLines": ["기간 10월 28일~12월 18일", "홈택스 로그인 후", "장려금·연말정산·기부금", "편리한 연말정산 선택"], "highlightText": "12월 18일(금) 종료" },
+  { "slideNumber": 3, "type": "BODY", "title": "결과 볼 때 주의할 점", "contentLines": ["확정 금액이 아니에요", "일부 카드 내역은 빠질 수 있어요", "누락분은 1월 간소화에서 제공", "성인 자녀는 자료 동의 필요"], "highlightText": "간소화는 2027년 1월 개통 예정" },
+  { "slideNumber": 4, "type": "CTA", "title": "자세한 방법은 블로그에", "subtitle": "저장해두고 필요할 때 꺼내 보세요", "contentLines": ["이용 방법 단계별 정리", "결과 볼 때 주의할 점", "자주 하는 실수와 체크리스트"] }
+ ]
+}
