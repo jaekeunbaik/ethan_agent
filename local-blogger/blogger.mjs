@@ -110,8 +110,15 @@ function cleanHtml(html, title) {
   return c.replace(/(<li[^>]*>)\s*[□☐✓✔]\s*/g, '$1');
 }
 // 대표 이미지: src/render_blog_cover.ts 가 만든 blog_assets/<slug>.jpg (공개 저장소 → jsDelivr CDN)
-const coverUrl = (slug) => fs.existsSync(path.join(REPO, 'blog_assets', `${slug}.jpg`)) ? `https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@master/blog_assets/${encodeURIComponent(slug)}.jpg` : '';
-function readPost(slug) {
+// 주소는 커밋 SHA로 고정(@master는 jsDelivr가 최대 12시간 옛 커밋을 가리켜 새 이미지가 깨질 수 있음). 한 번 정한 주소는 state에 저장해 계속 씀
+let head;
+function coverUrl(slug, pinned) {
+  if (pinned) return pinned;
+  if (!fs.existsSync(path.join(REPO, 'blog_assets', `${slug}.jpg`))) return '';
+  head ||= execSync('git rev-parse HEAD', { cwd: REPO }).toString().trim();
+  return `https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@${head}/blog_assets/${encodeURIComponent(slug)}.jpg`;
+}
+function readPost(slug, pinned) {
   try {
     const dir = path.join(REPO, 'blog_queue', slug);
     const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
@@ -120,9 +127,9 @@ function readPost(slug) {
     let tag = '';
     try { tag = (JSON.parse(fs.readFileSync(path.join(REPO, 'sns_queue', slug, 'card.json'), 'utf8')).tags || [])[0] || ''; } catch { /* 태그 없음 */ }
     const labels = [meta.category || tag.replace(/^#/, '')].filter(Boolean);
-    const img = coverUrl(slug);
+    const img = coverUrl(slug, pinned);
     const content = (img ? `<p><img src="${img}" alt="${(meta.title || '').replace(/"/g, '&quot;')} 요약 카드" width="1080" height="1080" style="max-width:100%;height:auto"></p>\n` : '') + body;
-    return { meta, title: meta.title || '', body, content, labels, images: img ? [{ url: img }] : undefined };
+    return { meta, title: meta.title || '', body, content, labels, cover: img || undefined, images: img ? [{ url: img }] : undefined };
   } catch (e) { throw Object.assign(e, { permanent: true }); }
 }
 
@@ -230,13 +237,15 @@ if (arg('selfcheck')) {
         const content = desiredContent(post, today);
         const problems = lint(post);
         const stale = isStale(slug, post.meta, now);
-        const hold = problems.length > 0 || stale;
         const tmpTitle = slugTitle(slug) || post.title; // 영문 제목으로 만들어 주소를 고정한 뒤 한글 제목으로 바꾼다
-        const dup = existing.find((x) => isDup(x, [post.title.trim(), tmpTitle], now));
+        let dup = existing.find((x) => isDup(x, [post.title.trim(), tmpTitle], now));
+        // 이미 다른 폴더가 쓰는 글이면 같은 글로 보지 않는다(두 폴더가 한 글을 번갈아 덮어쓰는 것 방지) → 초안으로 따로 올리고 알림
+        if (dup && Object.values(st.posts).some((d) => d.id === dup.id)) { dup = undefined; problems.push('같은 제목의 글이 이미 있음'); }
+        const hold = problems.length > 0 || stale;
         const at = publishAt(now, Object.values(st.posts).filter((d) => !d.draft).map((d) => d.at));
         const p = dup || await api('POST', `${posts}/${hold ? '?isDraft=true' : ''}`, { title: tmpTitle, content, labels: post.labels, images: post.images, ...(hold ? {} : { published: at.toISOString() }) });
         // 제목 변경 전에 먼저 기록: 여기서 죽어도 다음 실행이 중복 생성하지 않고 갱신 단계(hash 불일치)에서 제목을 고친다
-        st.posts[slug] = { title: post.title, category: post.meta.category, at: at.toISOString(), id: p.id, url: p.url, status: p.status, draft: hold, hash: postHash(tmpTitle, content, post.labels), remote: p.content ? sha(p.content) : undefined };
+        st.posts[slug] = { title: post.title, category: post.meta.category, cover: post.cover, at: at.toISOString(), id: p.id, url: p.url, status: p.status, draft: hold, hash: postHash(tmpTitle, content, post.labels), remote: p.content ? sha(p.content) : undefined };
         saveState(st);
         if (dup) { console.log(`이미 Blogger에 있음 → 기록만: ${post.title}`); continue; }
         if (tmpTitle !== post.title) {
@@ -271,7 +280,7 @@ if (arg('selfcheck')) {
     for (const [slug, d] of Object.entries(st.posts)) {
       if (!d.id || d.manual || d.status === 'DELETED' || slugs.includes(slug) || !fs.existsSync(path.join(q, slug, 'post.html'))) continue;
       try {
-        const post = readPost(slug);
+        const post = readPost(slug, d.cover);
         const content = desiredContent(post, today);
         const h = postHash(post.title, content, post.labels);
         if (!d.remote) { const cur = await api('GET', `${posts}/${d.id}?view=ADMIN`); d.remote = cur ? sha(cur.content || '') : undefined; if (!cur) d.status = 'DELETED'; saveState(st); if (!cur) continue; }
@@ -289,15 +298,17 @@ if (arg('selfcheck')) {
           continue;
         }
         const r = await api('PATCH', `${posts}/${d.id}`, { title: post.title, content, labels: post.labels, images: post.images });
-        Object.assign(d, { title: post.title, category: post.meta.category, hash: h, remote: sha(r.content || ''), url: r.url || d.url, status: r.status });
+        Object.assign(d, { title: post.title, category: post.meta.category, cover: post.cover, hash: h, remote: sha(r.content || ''), url: r.url || d.url, status: r.status });
         saveState(st);
         console.log(`Blogger 글 갱신: ${post.title}`);
         // 품질 검사로 초안에 묶였던 글을 원고에서 고쳤으면 이제 공개 (오래된 글은 계속 초안)
         if (d.draft && r.status === 'DRAFT' && !isStale(slug, post.meta, now)) {
-          const pub = await api('POST', `${posts}/${d.id}/publish`);
+          const when = publishAt(now, Object.values(st.posts).filter((x) => !x.draft).map((x) => x.at)); // 고친 시각이 아니라 다음 09:00 슬롯에 공개
+          const pub = await api('POST', `${posts}/${d.id}/publish?publishDate=${encodeURIComponent(when.toISOString())}`);
+          d.at = when.toISOString();
           Object.assign(d, { draft: false, status: pub.status, url: pub.url || d.url, remote: sha(pub.content || r.content || '') });
           saveState(st);
-          await notify(`✅ 고친 원고가 검사를 통과해 공개했습니다: ${post.title}
+          await notify(`✅ 고친 원고가 검사를 통과해 ${fmt(when)} 공개 예약: ${post.title}
 ${d.url || ''}`);
         }
       } catch (e) {
@@ -306,11 +317,11 @@ ${d.url || ''}`);
       }
     }
 
-    // 3) 오늘 글이 없으면 아침(08~13시 KST) 확인 때 1번 알림: 작성 루틴이 사용량 한도 등으로 실패한 경우
+    // 3) 오늘 글이 없으면 09~13시 KST 확인 때 1번 알림 (작성 루틴이 오래 걸려도 오탐 안 나게 9시부터): 작성 루틴이 사용량 한도 등으로 실패한 경우
     const kstHour = new Date(now + 9 * 3600000).getUTCHours();
     const hasToday = Object.values(st.posts).some((d) => kstDate(Date.parse(d.at)) === today) || fs.readdirSync(q).some((x) => x.startsWith(today));
-    if (!hasToday && kstHour >= 8 && kstHour < 13 && st.missingAlerted !== today) {
-      await notify(`⚠️ 오늘(${today}) 블로그 글이 아직 없어요. 작성 루틴이 실패했을 수 있습니다. https://claude.ai/code/routines 에서 blog-writer를 "지금 실행"하거나 Claude에게 "오늘 블로그 글 써줘"라고 하세요.`);
+    if (!hasToday && kstHour >= 9 && kstHour < 13 && st.missingAlerted !== today) {
+      await notify(`⚠️ 오늘(${today}) 블로그 글이 아직 없어요. 작성 루틴이 실패했을 수 있습니다. https://claude.ai/code/routines 에서 blog-writer의 최근 실행이 끝났는지 먼저 보고, 실패했으면 "지금 실행"하거나 Claude에게 "오늘 블로그 글 써줘"라고 하세요.`);
       st.missingAlerted = today;
       saveState(st);
     }

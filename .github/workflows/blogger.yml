@@ -5,7 +5,7 @@ on:
   push:
     branches: [master]
     paths: ['blog_queue/**', 'sns_queue/*/card.json', 'local-blogger/blogger.mjs', 'blog_assets/**']
-  # 보조 확인: 밀린 글 업로드 + 08~13시 KST에 오늘 글 없으면 알림. GitHub cron은 지연·누락이 잦아 여러 번 건다
+  # 보조 확인: 밀린 글 업로드 + 09~13시 KST에 오늘 글 없으면 알림. GitHub cron은 지연·누락이 잦아 여러 번 건다
   schedule:
     - cron: '23 23 * * *'
     - cron: '47 23 * * *'
@@ -30,6 +30,7 @@ jobs:
     - run: node local-blogger/blogger.mjs --selfcheck
     # 대표 이미지: 카드뉴스 표지를 blog_assets/<slug>.jpg 로 렌더해 먼저 push (글에서 jsDelivr로 참조하므로 업로드 전에 있어야 함)
     - name: Render cover images
+      continue-on-error: true  # 이미지가 실패해도 글 발행은 계속 (이미지 없이 올라감)
       run: |
         need=0; for d in blog_queue/*/; do s=$(basename "$d"); [ -f "sns_queue/$s/card.json" ] && [ ! -f "blog_assets/$s.jpg" ] && need=1; done
         [ $need = 0 ] && { echo "새 표지 없음"; exit 0; }
