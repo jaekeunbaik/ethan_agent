@@ -1,7 +1,7 @@
-// 블로그 초안을 Blogger(공식 API)에 초안으로 올림 → 1시간 동안 사람이 막지 않으면(초안 삭제) 자동 공개 발행.
+// 블로그 초안을 Blogger(공식 API)에 예약 발행으로 올림: 그날 09:00 KST 공개 (지났으면 15분 뒤). 앱에서 삭제하면 취소, 게시 누르면 즉시.
 //   node blogger.mjs --login   처음 1회: 브라우저에서 Google 로그인 → refresh token 저장 (의존성 없음)
-//   node blogger.mjs           기한 지난 초안 발행 + 새 초안 1개 업로드 (.github/workflows/blogger.yml 이 매시 실행)
-//   옵션: --slug <폴더명> 특정 초안 업로드, --hold <분> 자동 발행 대기시간 변경 (테스트용)
+//   node blogger.mjs           새 초안 1개 예약 발행 + 애드센스 시점 체크 (.github/workflows/blogger.yml 이 새 글 push 때 실행)
+//   옵션: --slug <폴더명> 특정 초안 업로드
 // 필요한 .env: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET (Google Cloud의 "데스크톱 앱" OAuth 클라이언트)
 import os from 'os';
 import path from 'path';
@@ -102,21 +102,10 @@ if (arg('login')) {
   const LOGIN_MSG = 'PC의 local-blogger 에서 node blogger.mjs --login 후 GitHub Secret BLOGGER_REFRESH_TOKEN 갱신 필요 (Claude에게 "블로거 로그인 다시")';
   const BLOG = env('BLOGGER_BLOG_ID');
   if (!refreshToken() || !BLOG) { console.log('아직 --login / BLOGGER_BLOG_ID 설정 전 → 아무것도 안 함'); process.exit(0); }
-  const HOLD_MIN = Number(argVal('hold') ?? 55);
   try { execSync('git pull --rebase --autostash -q origin master', { cwd: REPO, stdio: 'inherit' }); } catch { console.warn('git pull 실패, 로컬 상태로 진행'); }
   const st = loadState();
   let code = 0;
   try {
-    for (const [slug, d] of Object.entries(st.drafted)) {
-      if (st.published.includes(slug) || Date.now() - Date.parse(d.at) < HOLD_MIN * 60000) continue;
-      const post = await api('GET', `/blogs/${BLOG}/posts/${d.id}?view=AUTHOR`);
-      if (!post) console.log(`초안이 삭제됨 → 건너뜀: ${d.title}`);
-      else if (post.status === 'LIVE') console.log(`이미 발행됨 → 건너뜀: ${d.title}`);
-      else { const p = await api('POST', `/blogs/${BLOG}/posts/${d.id}/publish`); await notify(`📢 Blogger 자동 발행: ${d.title}\n${p.url}`); }
-      st.published.push(slug);
-      saveState(st);
-    }
-
     // 애드센스 신청 시점 알림 (1회): 공개 글 20개 이상 + 첫 글 후 30일 이상 (흔히 승인되는 최소선)
     if (!st.adsenseNotified) {
       const live = await api('GET', `/blogs/${BLOG}/posts?status=LIVE&maxResults=500&fetchBodies=false&fields=items(published)`);
@@ -135,11 +124,16 @@ if (arg('login')) {
     const slug = argVal('slug') || fs.readdirSync(q).sort().find((x) => !known.has(x) && fs.existsSync(path.join(q, x, 'post.html')));
     if (slug) {
       const body = readPost(slug);
-      const p = await api('POST', `/blogs/${BLOG}/posts/?isDraft=true`, body);
-      st.drafted[slug] = { title: body.title, at: new Date().toISOString(), id: p.id };
+      // Blogger 자체 예약 발행: 오늘 09:00 KST, 이미 지났으면 15분 뒤 (검토 시간). GitHub 정각 cron은 자주 누락돼서 쓰지 않음
+      const nine = new Date(); nine.setUTCHours(0, 0, 0, 0); // 00:00 UTC = 09:00 KST
+      if (Date.now() - nine > 15 * 3600000) nine.setUTCDate(nine.getUTCDate() + 1); // KST 밤(15:00 UTC 이후)이면 다음 날 9시
+      const at = new Date(Math.max(nine, Date.now() + 15 * 60000));
+      const p = await api('POST', `/blogs/${BLOG}/posts/`, { ...body, published: at.toISOString() });
+      st.published.push(slug);
+      st.drafted[slug] = { title: body.title, at: at.toISOString(), id: p.id, status: p.status };
       saveState(st);
-      const due = new Date(Date.now() + 60 * 60000).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
-      await notify(`✅ Blogger 초안 업로드: ${body.title}\n**${due}쯤 자동 발행**돼요. 막으려면 Blogger 앱/웹에서 초안을 삭제하세요. 고친 내용은 그대로 발행돼요.`);
+      const due = at.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      await notify(`✅ Blogger 예약 발행 (${p.status}): ${body.title}\n**${due} 자동 공개**. 지금 올리려면 앱에서 게시, 막으려면 앱에서 삭제하세요. 고친 내용은 그대로 공개돼요.\n${p.url || ''}`);
     } else console.log('새 초안 없음');
   } catch (e) {
     if (e instanceof LoginError) { await notify(`⚠️ Blogger 로그인 만료: ${LOGIN_MSG}\n${e.message}`); code = 2; }

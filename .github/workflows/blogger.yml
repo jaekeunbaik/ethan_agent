@@ -1,9 +1,14 @@
 name: Blogger Publish
 
 on:
-  # 08~21시 KST 매시: 기한 지난 초안 발행 + 새 초안 업로드 (local-blogger/blogger.mjs)
+  # 블로그 루틴이 새 글을 push하면 바로 Blogger에 예약 발행(09:00 KST)으로 올림 (local-blogger/blogger.mjs)
+  push:
+    branches: [master]
+    paths: ['blog_queue/*/post.html']
+  # 누락 대비 하루 2번 확인 (GitHub cron은 지연·누락이 잦아 보조로만)
   schedule:
-    - cron: '0 23,0-12 * * *'
+    - cron: '23 23 * * *'
+    - cron: '23 3 * * *'
   workflow_dispatch:
 
 concurrency: blogger
