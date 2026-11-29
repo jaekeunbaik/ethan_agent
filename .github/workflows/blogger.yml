@@ -26,7 +26,18 @@ jobs:
     - uses: actions/setup-node@v4
       with:
         node-version: 20
+        cache: 'npm'
     - run: node local-blogger/blogger.mjs --selfcheck
+    # 대표 이미지: 카드뉴스 표지를 blog_assets/<slug>.jpg 로 렌더해 먼저 push (글에서 jsDelivr로 참조하므로 업로드 전에 있어야 함)
+    - name: Render cover images
+      run: |
+        need=0; for d in blog_queue/*/; do s=$(basename "$d"); [ -f "sns_queue/$s/card.json" ] && [ ! -f "blog_assets/$s.jpg" ] && need=1; done
+        [ $need = 0 ] && { echo "새 표지 없음"; exit 0; }
+        sudo apt-get update -qq && sudo apt-get install -y -qq fonts-nanum fonts-noto-cjk >/dev/null
+        npm ci --silent && npm run build --silent && node dist/src/render_blog_cover.js
+        git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+        git add blog_assets && git commit -qm "chore(blog): 대표 이미지" || exit 0
+        for i in 1 2 3; do git pull --rebase -q origin master && git push -q origin HEAD:master && exit 0; sleep $((i*5)); done; exit 1
     - name: Publish
       env:
         GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}

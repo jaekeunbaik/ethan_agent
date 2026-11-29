@@ -179,7 +179,8 @@ function drawHeader(ctx: CanvasRenderingContext2D, slideNumber: number, totalSli
     ctx.fillText(BRAND.badge, badgeX + 22, 70);
     }
 
-    // 페이지 번호
+    // 페이지 번호 (1장짜리 = 블로그 대표 이미지면 생략)
+    if (totalSlides < 2) return;
     ctx.font = `bold 22px ${FONT_FAMILY}`;
     ctx.fillStyle = isDark ? 'rgba(255,255,255,0.7)' : COLORS.textMuted;
     ctx.textAlign = 'right';
@@ -194,7 +195,7 @@ function drawFooter(ctx: CanvasRenderingContext2D, slideNumber: number, totalSli
     ctx.lineTo(CANVAS_SIZE - 60, CANVAS_SIZE - 100);
     ctx.stroke();
 
-    const dotCount = totalSlides;
+    const dotCount = totalSlides < 2 ? 0 : totalSlides;
     const dotStartX = (CANVAS_SIZE - dotCount * 28) / 2;
     for (let i = 0; i < dotCount; i++) {
         const dotX = dotStartX + i * 28 + 10;

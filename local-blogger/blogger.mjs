@@ -109,16 +109,20 @@ function cleanHtml(html, title) {
   if (m && (m[1].replace(/<[^>]+>/g, '').trim() === title.trim() || c.indexOf('<h2') === c.lastIndexOf('<h2'))) c = c.slice(m[0].length);
   return c.replace(/(<li[^>]*>)\s*[□☐✓✔]\s*/g, '$1');
 }
+// 대표 이미지: src/render_blog_cover.ts 가 만든 blog_assets/<slug>.jpg (공개 저장소 → jsDelivr CDN)
+const coverUrl = (slug) => fs.existsSync(path.join(REPO, 'blog_assets', `${slug}.jpg`)) ? `https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@master/blog_assets/${encodeURIComponent(slug)}.jpg` : '';
 function readPost(slug) {
   try {
     const dir = path.join(REPO, 'blog_queue', slug);
     const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
-    const content = cleanHtml(fs.readFileSync(path.join(dir, 'post.html'), 'utf8'), meta.title || '');
+    const body = cleanHtml(fs.readFileSync(path.join(dir, 'post.html'), 'utf8'), meta.title || '');
     let tags = [];
     try { tags = JSON.parse(fs.readFileSync(path.join(REPO, 'sns_queue', slug, 'card.json'), 'utf8')).tags || []; } catch { /* 태그 없음 */ }
-    // 라벨 = 고정 카테고리(메뉴로 씀) + 주제 태그 2개
-    const labels = [...new Set([meta.category, ...tags.map((t) => t.replace(/^#/, ''))].filter(Boolean))].slice(0, 3);
-    return { meta, title: meta.title || '', content, labels };
+    // 라벨 = 고정 카테고리(메뉴·빵부스러기로 씀) + 주제 태그 1개
+    const labels = [...new Set([meta.category, ...tags.map((t) => t.replace(/^#/, ''))].filter(Boolean))].slice(0, 2);
+    const img = coverUrl(slug);
+    const content = (img ? `<p><img src="${img}" alt="${(meta.title || '').replace(/"/g, '&quot;')} 요약 카드" width="1080" height="1080" style="max-width:100%;height:auto"></p>\n` : '') + body;
+    return { meta, title: meta.title || '', body, content, labels, images: img ? [{ url: img }] : undefined };
   } catch (e) { throw Object.assign(e, { permanent: true }); }
 }
 
@@ -136,7 +140,11 @@ function lint(post) {
   const text = post.content.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
   if (!post.title || post.title.length < 10) e.push('제목 없음/너무 짧음');
   if (text.length < 1000) e.push(`본문 ${text.length}자(1,000자 미만)`);
-  if (!/href="https:\/\/[^"]*(\.go\.kr|\.or\.kr|korea\.kr|krx\.co\.kr)/.test(post.content)) e.push('공식 출처 링크 없음');
+  // 공식 출처는 첫 화면이 아닌 실제 공지·안내 페이지(경로가 있는 URL)여야 한다
+  if (!/href="https:\/\/[^"\/]*(\.go\.kr|\.or\.kr|korea\.kr|krx\.co\.kr)\/[^"#?\s]+/.test(post.content)) e.push('공식 출처 링크 없음(첫 화면 URL만 있음)');
+  const first = ((post.body ?? post.content).match(/^\s*<p>([\s\S]*?)<\/p>/) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
+  if (first.length < 60 || first.length > 180 || /요약\s*:/.test(first)) e.push(`첫 문장 규칙 위반(${first.length}자)`);
+  if (!/<p>\s*기준:/.test(post.content)) e.push('"기준:" 출처 줄 없음');
   if (!(post.meta.sources || []).length) e.push('meta.sources 비어 있음');
   if (/<(script|style|iframe|h1)\b/i.test(post.content)) e.push('금지 태그(script/style/iframe/h1)');
   const ex = exaggerations(text);
@@ -178,9 +186,12 @@ function selfcheck() {
   ok(cleanHtml('<h2>요약</h2><p>a</p><h2>방법</h2>', '제목') === '<h2>요약</h2><p>a</p><h2>방법</h2>', '소제목 h2는 유지');
   ok(cleanHtml('<ul><li>□ 서류</li></ul>', 't') === '<ul><li>서류</li></ul>', '체크박스 기호 제거');
   ok(slugTitle('2026-11-28_yearend-preview') === 'yearend preview' && slugTitle('2026-11-28') === '', '주소용 영문 제목');
-  const post = { title: '에너지바우처 신청 마감 12월 31일', meta: { sources: ['x'], deadline: '2026-12-31' }, content: '<p>' + '가'.repeat(1200) + '</p><a href="https://www.energyv.or.kr">공지</a>' };
+  const good = '<p>' + '가'.repeat(100) + '</p><p>기준: <a href="https://www.energyv.or.kr/info/support_info.do">공지</a></p><p>' + '나'.repeat(1100) + '</p>';
+  const post = { title: '에너지바우처 신청 마감 12월 31일', meta: { sources: ['x'], deadline: '2026-12-31' }, content: good, body: good };
   ok(lint(post).length === 0, '정상 글은 검사 통과');
-  ok(lint({ ...post, content: '<p>짧음</p>' }).length === 2, '짧고 출처 없는 글은 걸림');
+  ok(lint({ ...post, content: '<p>짧음</p>', body: '<p>짧음</p>' }).length === 4, '짧고 출처·첫 문장·기준 줄 없는 글은 걸림');
+  ok(lint({ ...post, content: good.replace('/info/support_info.do', '') }).some((x) => x.includes('첫 화면')), '첫 화면 URL만 있으면 걸림');
+  ok(lint({ ...post, body: '<p>한 줄 요약: ' + '가'.repeat(90) + '</p>' }).some((x) => x.includes('첫 문장')), '"한 줄 요약:" 라벨은 걸림');
   ok(exaggerations('무조건 받을 수 있는 건 아니에요').length === 0 && exaggerations('신청하면 무조건 받습니다').length === 1, '과장 표현: 부정문은 통과');
   ok(desiredContent(post, '2026-12-31') === post.content && desiredContent(post, '2027-01-01').startsWith('<p><strong>안내:'), '마감 안내는 다음 날부터');
   const now = Date.parse('2026-11-30T00:00:00Z');
@@ -223,9 +234,9 @@ if (arg('selfcheck')) {
         const tmpTitle = slugTitle(slug) || post.title; // 영문 제목으로 만들어 주소를 고정한 뒤 한글 제목으로 바꾼다
         const dup = existing.find((x) => isDup(x, [post.title.trim(), tmpTitle], now));
         const at = publishAt(now, Object.values(st.posts).filter((d) => !d.draft).map((d) => d.at));
-        const p = dup || await api('POST', `${posts}/${hold ? '?isDraft=true' : ''}`, { title: tmpTitle, content, labels: post.labels, ...(hold ? {} : { published: at.toISOString() }) });
+        const p = dup || await api('POST', `${posts}/${hold ? '?isDraft=true' : ''}`, { title: tmpTitle, content, labels: post.labels, images: post.images, ...(hold ? {} : { published: at.toISOString() }) });
         // 제목 변경 전에 먼저 기록: 여기서 죽어도 다음 실행이 중복 생성하지 않고 갱신 단계(hash 불일치)에서 제목을 고친다
-        st.posts[slug] = { title: post.title, at: at.toISOString(), id: p.id, url: p.url, status: p.status, draft: hold, hash: postHash(tmpTitle, content, post.labels), remote: p.content ? sha(p.content) : undefined };
+        st.posts[slug] = { title: post.title, category: post.meta.category, at: at.toISOString(), id: p.id, url: p.url, status: p.status, draft: hold, hash: postHash(tmpTitle, content, post.labels), remote: p.content ? sha(p.content) : undefined };
         saveState(st);
         if (dup) { console.log(`이미 Blogger에 있음 → 기록만: ${post.title}`); continue; }
         if (tmpTitle !== post.title) {
@@ -277,10 +288,18 @@ if (arg('selfcheck')) {
           await notify(`ℹ️ Blogger 앱에서 직접 고친 글이라 자동 갱신(원고 반영·마감 안내)을 멈춥니다: ${post.title}`);
           continue;
         }
-        const r = await api('PATCH', `${posts}/${d.id}`, { title: post.title, content, labels: post.labels });
-        Object.assign(d, { title: post.title, hash: h, remote: sha(r.content || ''), url: r.url || d.url, status: r.status });
+        const r = await api('PATCH', `${posts}/${d.id}`, { title: post.title, content, labels: post.labels, images: post.images });
+        Object.assign(d, { title: post.title, category: post.meta.category, hash: h, remote: sha(r.content || ''), url: r.url || d.url, status: r.status });
         saveState(st);
         console.log(`Blogger 글 갱신: ${post.title}`);
+        // 품질 검사로 초안에 묶였던 글을 원고에서 고쳤으면 이제 공개 (오래된 글은 계속 초안)
+        if (d.draft && r.status === 'DRAFT' && !isStale(slug, post.meta, now)) {
+          const pub = await api('POST', `${posts}/${d.id}/publish`);
+          Object.assign(d, { draft: false, status: pub.status, url: pub.url || d.url, remote: sha(pub.content || r.content || '') });
+          saveState(st);
+          await notify(`✅ 고친 원고가 검사를 통과해 공개했습니다: ${post.title}
+${d.url || ''}`);
+        }
       } catch (e) {
         if (e instanceof LoginError) throw e;
         console.warn(`갱신 실패(다음 실행에 재시도): ${slug}: ${e.message}`);

@@ -22,7 +22,8 @@
 - 1,500~2,500자. **본문에 제목(h2)을 넣지 않는다** (Blogger 제목과 중복). meta.title은 검색어를 앞에 (예: "2027 연말정산 간소화 서비스, 회사 내기 전 체크 5가지"), 40자 안팎. 매주 반복되는 글(금시세)은 제목에 기준 기간을 넣어 매번 달라지게 한다 (예: "금시세 11월 넷째 주(11.23~11.27) 1돈 가격 정리").
 - 표: `<table><thead><tr><th>…</th></tr></thead><tbody>…</tbody></table>` 구조, 2~3열까지만(모바일).
 - 체크리스트에 □·✓ 같은 기호를 넣지 않는다(목록 기호로 충분).
-- 함께 보면 좋은 글: `<h3>함께 보면 좋은 글</h3>` 아래 같은 category의 기존 EDOHAN 글 1~2개를 `local-blogger/state.json`의 posts[*].url로 링크한다(url이 있는 것만, 없으면 이 절 생략).
+- 함께 보면 좋은 글: `<h3>함께 보면 좋은 글</h3>` 아래 같은 category의 기존 EDOHAN 글 1~2개를 `local-blogger/state.json`의 posts[*] 중 category가 같고 status가 LIVE 또는 SCHEDULED이며 url이 있는 것으로 링크한다(없으면 이 절 생략).
+- 대표 이미지는 카드뉴스 표지로 자동으로 붙는다. 본문에 이미지를 넣지 않는다.
 - 이 블로그는 자동 발행된다(사람 검수 없음). 그래서 확인 못 한 내용은 본문에 절대 넣지 않는 것이 유일한 안전장치다. 자동 검사(본문 1,000자 이상, 공식 출처 링크, 과장 표현 없음)에 걸리면 공개되지 않고 초안으로 남는다.
 - edenbid 주제(calendar의 "edenbid": true)는 끝에 "입찰 공고를 키워드로 매일 받아보고 싶다면 프로필 링크에서 무료 알림 신청" 한 줄.
 
@@ -40,4 +41,5 @@
 `{ "topicId", "title", "category", "createdAt", "deadline": "YYYY-MM-DD 또는 null", "sources": [...], "unverified": [...], "selfCheck": "통과 항목 요약" }`
 - category: calendar.json `_categories` 중 하나(calendar 주제면 그 주제의 category). Blogger 라벨·메뉴로 쓰인다.
 - deadline: 신청 마감일. 지나면 발행 스크립트가 글 맨 위에 "마감되었습니다" 안내를 자동으로 붙인다.
-- 원고를 고쳐 push하면 이미 올라간 Blogger 글도 자동으로 갱신된다.
+- 원고를 고쳐 push하면 이미 올라간 Blogger 글도 자동으로 갱신된다(품질 검사 통과 시, Blogger 앱에서 직접 고친 글은 제외).
+- **해마다 돌아오는 calendar 주제**를 다시 쓸 때, state.json posts에 같은 topicId로 끝나는 폴더가 있으면 새 폴더를 만들지 말고 그 폴더의 post.html·meta.json(연도·날짜·deadline·sources)을 새 내용으로 고친다. 주소와 검색 순위가 유지된다.
