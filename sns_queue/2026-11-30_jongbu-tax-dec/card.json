@@ -1,0 +1,18 @@
+{
+ "topic": "종합부동산세 납부 12월 15일까지",
+ "approved": false,
+ "sources": [
+  "https://www.nts.go.kr/nts/na/ntt/selectNttList.do?mi=2201&bbsId=1028",
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2352&cntntsId=7734",
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2356&cntntsId=7738"
+ ],
+ "tags": ["#종합부동산세", "#종부세", "#분납", "#생활정보"],
+ "thread_text": "국세청 안내 기준, 2026년 종합부동산세 납부기간은 12월 1일~15일(화)이에요.\n\n1. 고지서 세액과 기한 확인\n2. 보유 내역이 맞는지 점검\n3. 한 번에 낼지 분납할지 결정\n\n분납 기준과 신청 방법은 고지서 안내와 홈택스에서 다시 확인하세요.\n\n자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "종합부동산세 납부기한은 12월 15일(화)! 고지서의 세액과 기한부터 확인하세요. 분납 기준은 국세청 안내로 다시 확인해 주세요.\n\n#종합부동산세 #종부세 #종부세분납 #세금 #국세청 #생활정보",
+ "slides": [
+  { "slideNumber": 1, "type": "COVER", "title": "종합부동산세\n12월 15일까지", "subtitle": "고지서 확인부터 분납까지", "contentLines": ["국세청 안내 기준"] },
+  { "slideNumber": 2, "type": "BODY", "title": "납부 기간과 방식", "contentLines": ["납부기간 12월 1일~15일", "올해 마지막 날은 15일(화)", "국세청이 보낸 고지서로 납부", "신고 납부도 가능해요"], "highlightText": "12월 15일(화) 마감" },
+  { "slideNumber": 3, "type": "BODY", "title": "분납 안내", "contentLines": ["세액 250만 원 초과 시 안내", "500만 원 이하는 초과분", "500만 원 초과는 50% 이하", "기한 후 6개월 이내 납부"], "highlightText": "기준은 고지서에서 재확인" },
+  { "slideNumber": 4, "type": "CTA", "title": "자세한 방법은 블로그에", "subtitle": "저장해두고 필요할 때 꺼내 보세요", "contentLines": ["납부 순서 단계별 정리", "자주 하는 실수와 체크리스트", "분납 기준 표로 보기"] }
+ ]
+}
