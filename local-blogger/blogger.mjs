@@ -119,13 +119,16 @@ function coverFile(slug) {
     return `${slug}-${crypto.createHash('sha1').update(JSON.stringify([c.slides[0], c.tags || []])).digest('hex').slice(0, 8)}.jpg`;
   } catch { return ''; }
 }
-let head;
+// 고정할 커밋은 GitHub(origin/master)에 실제로 있는 것만: 이미지 push가 실패했으면 이번엔 이미지 없이 (다음 실행에 다시)
+function remoteCommitWith(file) {
+  try { return execSync(`git log -1 --format=%H origin/master -- "blog_assets/${file}"`, { cwd: REPO, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; }
+}
 function coverUrl(slug, pinned) {
   const f = coverFile(slug);
   if (!f || !fs.existsSync(path.join(REPO, 'blog_assets', f))) return pinned || '';
   if (pinned && pinned.endsWith('/' + encodeURIComponent(f))) return pinned;
-  head ||= execSync('git rev-parse HEAD', { cwd: REPO }).toString().trim();
-  return `https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@${head}/blog_assets/${encodeURIComponent(f)}`;
+  const sha = remoteCommitWith(f);
+  return sha ? `https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@${sha}/blog_assets/${encodeURIComponent(f)}` : (pinned || '');
 }
 function readPost(slug, pinned) {
   try {
@@ -262,12 +265,13 @@ if (arg('covers-needed')) {
         const tmpTitle = slugTitle(slug) || post.title; // 영문 제목으로 만들어 주소를 고정한 뒤 한글 제목으로 바꾼다
         let dup = existing.find((x) => isDup(x, [post.title.trim(), tmpTitle], now));
         // 이미 다른 폴더가 쓰는 글이면 같은 글로 보지 않는다(두 폴더가 한 글을 번갈아 덮어쓰는 것 방지) → 초안으로 따로 올리고 알림
-        if (dup && Object.values(st.posts).some((d) => d.id === dup.id)) { dup = undefined; problems.push('같은 제목의 글이 이미 있음'); }
+        const clash = !!dup && Object.values(st.posts).some((d) => d.id === dup.id);
+        if (clash) { dup = undefined; problems.push('같은 제목의 글이 이미 있음'); }
         const hold = problems.length > 0 || stale;
         const at = publishAt(now, Object.values(st.posts).filter((d) => !d.draft).map((d) => d.at));
         const p = dup || await api('POST', `${posts}/${hold ? '?isDraft=true' : ''}`, { title: tmpTitle, content, labels: post.labels, images: post.images, ...(hold ? {} : { published: at.toISOString() }) });
         // 제목 변경 전에 먼저 기록: 여기서 죽어도 다음 실행이 중복 생성하지 않고 갱신 단계(hash 불일치)에서 제목을 고친다
-        st.posts[slug] = { title: post.title, category: post.meta.category, cover: post.cover, at: at.toISOString(), id: p.id, url: p.url, status: p.status, draft: hold, hash: postHash(tmpTitle, content, post.labels), remote: p.content ? sha(p.content) : undefined };
+        st.posts[slug] = { title: post.title, category: post.meta.category, cover: post.cover, at: at.toISOString(), id: p.id, url: p.url, status: p.status, draft: hold, clash: clash || undefined, hash: postHash(tmpTitle, content, post.labels), remote: p.content ? sha(p.content) : undefined };
         saveState(st);
         if (dup) { console.log(`이미 Blogger에 있음 → 기록만: ${post.title}`); continue; }
         if (tmpTitle !== post.title && !hold) { // 초안은 공개될 때 주소가 정해지므로 공개 후에 한글 제목으로 바꾼다
@@ -336,8 +340,8 @@ if (arg('covers-needed')) {
         Object.assign(d, { title: post.title, category: post.meta.category, cover: post.cover, hash: h, remote: sha(r.content || ''), url: r.url || d.url, status: r.status });
         saveState(st);
         console.log(`Blogger 글 갱신: ${post.title}`);
-        // 품질 검사로 초안에 묶였던 글을 원고에서 고쳤으면 이제 공개 (오래된 글은 계속 초안)
-        if (d.draft && r.status === 'DRAFT' && !isStale(slug, post.meta, now)) {
+        // 품질 검사로 초안에 묶였던 글을 원고에서 고쳤으면 이제 공개. 새 글 기준(strict) 통과 + 오래되지 않음 + 제목 충돌 아님일 때만
+        if (d.draft && r.status === 'DRAFT' && !d.clash && !isStale(slug, post.meta, now) && lint(post, true).length === 0) {
           const when = publishAt(now, Object.values(st.posts).filter((x) => !x.draft).map((x) => x.at)); // 고친 시각이 아니라 다음 09:00 슬롯에 공개
           const pub = await api('POST', `${posts}/${d.id}/publish?publishDate=${encodeURIComponent(when.toISOString())}`);
           d.at = when.toISOString();

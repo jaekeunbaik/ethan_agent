@@ -7,9 +7,9 @@ on:
     paths: ['blog_queue/**', 'sns_queue/*/card.json', 'local-blogger/blogger.mjs', 'blog_assets/**']
   # 보조 확인: 밀린 글 업로드 + 09~13시 KST에 오늘 글 없으면 알림. GitHub cron은 지연·누락이 잦아 여러 번 건다
   schedule:
-    - cron: '23 23 * * *'
-    - cron: '47 23 * * *'
-    - cron: '17 0 * * *'
+    - cron: '7 0 * * *'
+    - cron: '37 0 * * *'
+    - cron: '17 1 * * *'
     - cron: '23 2 * * *'
   workflow_dispatch:
 
