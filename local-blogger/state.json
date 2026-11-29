@@ -1,19 +1,21 @@
 {
- "drafted": {
+ "posts": {
   "2026-11-28": {
    "title": "에너지바우처 신청 마감 12월 31일, 대상과 신청 방법 총정리 (2026)",
    "at": "2026-11-28T04:59:27.277Z",
-   "id": "6866125762890402531"
+   "id": "6866125762890402531",
+   "hash": "f01c446f2dca",
+   "url": "https://e-dohan.blogspot.com/2026/11/12-31-2026.html",
+   "status": "LIVE"
   },
   "2026-11-28_yearend-preview": {
    "title": "연말정산 미리보기 12월 18일까지, 홈택스 이용법과 주의점 (2026)",
    "at": "2026-11-29T00:32:21.612Z",
    "id": "207256943785257580",
-   "status": "SCHEDULED"
+   "status": "SCHEDULED",
+   "hash": "dd902243a915",
+   "url": "https://e-dohan.blogspot.com/2026/11/12-18-2026.html"
   }
  },
- "published": [
-  "2026-11-28",
-  "2026-11-28_yearend-preview"
- ]
+ "failed": {}
 }
