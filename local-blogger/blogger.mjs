@@ -116,10 +116,10 @@ function readPost(slug) {
     const dir = path.join(REPO, 'blog_queue', slug);
     const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
     const body = cleanHtml(fs.readFileSync(path.join(dir, 'post.html'), 'utf8'), meta.title || '');
-    let tags = [];
-    try { tags = JSON.parse(fs.readFileSync(path.join(REPO, 'sns_queue', slug, 'card.json'), 'utf8')).tags || []; } catch { /* 태그 없음 */ }
-    // 라벨 = 고정 카테고리(메뉴·빵부스러기로 씀) + 주제 태그 1개
-    const labels = [...new Set([meta.category, ...tags.map((t) => t.replace(/^#/, ''))].filter(Boolean))].slice(0, 2);
+    // 라벨 = 고정 카테고리 1개 (Blogger가 라벨을 가나다순 정렬해 첫 라벨을 빵부스러기로 쓰므로 하나만). 카테고리 없으면 카드 태그 1개
+    let tag = '';
+    try { tag = (JSON.parse(fs.readFileSync(path.join(REPO, 'sns_queue', slug, 'card.json'), 'utf8')).tags || [])[0] || ''; } catch { /* 태그 없음 */ }
+    const labels = [meta.category || tag.replace(/^#/, '')].filter(Boolean);
     const img = coverUrl(slug);
     const content = (img ? `<p><img src="${img}" alt="${(meta.title || '').replace(/"/g, '&quot;')} 요약 카드" width="1080" height="1080" style="max-width:100%;height:auto"></p>\n` : '') + body;
     return { meta, title: meta.title || '', body, content, labels, images: img ? [{ url: img }] : undefined };
