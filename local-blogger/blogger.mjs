@@ -33,7 +33,10 @@ function env(key) {
 async function notify(msg) {
   console.log(msg);
   const url = env('DISCORD_WEBHOOK_URL');
-  if (url) await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: msg }) }).catch(() => {});
+  if (!url) return;
+  // 알림이 안 가면 워크플로를 실패로 만들어 GitHub 실패 메일이 대신 가게 한다
+  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: msg }) }).catch((e) => ({ ok: false, status: e.message }));
+  if (!r.ok) { console.error('Discord 알림 실패:', r.status); process.exitCode = 1; }
 }
 
 async function tokenCall(params) {
@@ -58,9 +61,11 @@ async function api(method, p, body) {
   }
   const r = await fetch(API + p, { method, headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
   if (r.status === 404) return null;
-  if (!r.ok) throw new Error(`${method} ${p} → ${r.status} ${await r.text()}`);
+  if (!r.ok) throw Object.assign(new Error(`${method} ${p.replace(/\/blogs\/\d+/, '/blogs/…')} → ${r.status} ${(await r.text()).slice(0, 300)}`), { status: r.status });
   return r.json();
 }
+// 다시 해도 안 될 오류(원고 파싱 실패, 400 등)만 영구 실패. 429·5xx·네트워크 오류는 다음 실행에서 재시도
+const isPermanent = (e) => !!e.permanent || (e.status >= 400 && e.status < 500 && ![408, 429].includes(e.status));
 
 async function login() {
   // OOB 방식은 Google이 막아서 127.0.0.1 루프백으로 code를 받는다
@@ -105,51 +110,69 @@ function cleanHtml(html, title) {
   return c.replace(/(<li[^>]*>)\s*[□☐✓✔]\s*/g, '$1');
 }
 function readPost(slug) {
-  const dir = path.join(REPO, 'blog_queue', slug);
-  const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
-  const content = cleanHtml(fs.readFileSync(path.join(dir, 'post.html'), 'utf8'), meta.title || '');
-  let tags = [];
-  try { tags = JSON.parse(fs.readFileSync(path.join(REPO, 'sns_queue', slug, 'card.json'), 'utf8')).tags || []; } catch { /* 태그 없음 */ }
-  // 라벨 = 고정 카테고리(메뉴로 씀) + 주제 태그 2개
-  const labels = [...new Set([meta.category, ...tags.map((t) => t.replace(/^#/, ''))].filter(Boolean))].slice(0, 3);
-  return { meta, title: meta.title, content, labels };
+  try {
+    const dir = path.join(REPO, 'blog_queue', slug);
+    const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
+    const content = cleanHtml(fs.readFileSync(path.join(dir, 'post.html'), 'utf8'), meta.title || '');
+    let tags = [];
+    try { tags = JSON.parse(fs.readFileSync(path.join(REPO, 'sns_queue', slug, 'card.json'), 'utf8')).tags || []; } catch { /* 태그 없음 */ }
+    // 라벨 = 고정 카테고리(메뉴로 씀) + 주제 태그 2개
+    const labels = [...new Set([meta.category, ...tags.map((t) => t.replace(/^#/, ''))].filter(Boolean))].slice(0, 3);
+    return { meta, title: meta.title || '', content, labels };
+  } catch (e) { throw Object.assign(e, { permanent: true }); }
 }
 
-// 품질 검사: 하나라도 걸리면 자동 공개하지 않고 초안으로 둔다 (사람이 봐야 하는 유일한 경우)
+// 과장 표현: "무조건 받을 수 있는 건 아니에요"처럼 바로 뒤에서 부정하면 통과
+function exaggerations(text) {
+  const out = [];
+  for (const m of text.matchAll(/(무조건|100%|반드시)\s*(받|환급|지급|돌려받)/g)) {
+    if (!/(아니|않|없|못)/.test(text.slice(m.index, m.index + m[0].length + 20))) out.push(m[0]);
+  }
+  return out;
+}
+// 품질 검사: 하나라도 걸리면 자동 공개하지 않는다 (사람이 봐야 하는 유일한 경우)
 function lint(post) {
   const e = [];
   const text = post.content.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
   if (!post.title || post.title.length < 10) e.push('제목 없음/너무 짧음');
   if (text.length < 1000) e.push(`본문 ${text.length}자(1,000자 미만)`);
-  if (!/href="https:\/\/[^"]*(\.go\.kr|\.or\.kr|korea\.kr|krx\.co\.kr|bok\.or\.kr)/.test(post.content)) e.push('공식 출처 링크 없음');
+  if (!/href="https:\/\/[^"]*(\.go\.kr|\.or\.kr|korea\.kr|krx\.co\.kr)/.test(post.content)) e.push('공식 출처 링크 없음');
   if (!(post.meta.sources || []).length) e.push('meta.sources 비어 있음');
   if (/<(script|style|iframe|h1)\b/i.test(post.content)) e.push('금지 태그(script/style/iframe/h1)');
-  if (/(무조건|100%\s*환급|반드시 (받|환급))/.test(text)) e.push('과장 표현');
+  const ex = exaggerations(text);
+  if (ex.length) e.push(`과장 표현(${ex.join(', ')})`);
   return e;
 }
 
-// 마감일 지난 글: 맨 위에 안내. 원문 수정분과 합쳐 한 번에 PATCH 하도록 "원하는 최종 본문"을 만든다
+// 마감일 지난 글: 맨 위에 안내
 function desiredContent(post, today) {
   const d = post.meta.deadline;
   if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d) || d >= today) return post.content;
   return `<p><strong>안내:</strong> 이 글의 신청은 ${d}에 마감되었습니다. 다음 일정이 공지되면 이 글을 고칩니다.</p>\n` + post.content;
 }
+const postHash = (title, content, labels) => sha(title + '\n' + content + '\n' + labels.join(','));
 
-// 공개 시각: 그 KST 날짜의 09:00(=00:00 UTC), 이미 지났으면 지금+15분. i번째 글은 30분씩 뒤로
+// 공개 시각: 그 KST 날짜의 09:00(=00:00 UTC), 이미 지났으면 지금+15분. 이미 같은 시각에 잡힌 글이 있으면 30분씩 뒤로
 const kstDate = (t) => new Date(t + 9 * 3600000).toISOString().slice(0, 10);
-function publishAt(now, i = 0) {
-  return new Date(Math.max(Date.parse(`${kstDate(now)}T00:00:00Z`), now + 15 * 60000) + i * 30 * 60000);
+function publishAt(now, taken = []) {
+  let t = Math.max(Date.parse(`${kstDate(now)}T00:00:00Z`), now + 15 * 60000);
+  while (taken.includes(new Date(t).toISOString())) t += 30 * 60000;
+  return new Date(t);
 }
+// 폴더 날짜가 2일 넘게 지났거나 마감이 지난 글은 새 글로 공개하지 않고 초안으로 (장애 후 밀린 글 일괄 공개 방지)
+const isStale = (slug, meta, now) => slug.slice(0, 10) < kstDate(now - 2 * 86400000) || (!!meta.deadline && meta.deadline < kstDate(now));
+// 중복 판정: 같은 제목이라도 예약/초안이거나 2일 이내 공개된 글만 (매주 같은 제목 글을 덮어쓰지 않게)
+const isDup = (x, titles, now) => titles.includes((x.title || '').trim()) && (x.status !== 'LIVE' || now - Date.parse(x.published) < 2 * 86400000);
 // 주소용 영문 제목: 폴더명의 topicId (예: 2026-11-28_yearend-preview → "yearend preview" → /2026/11/yearend-preview.html)
 const slugTitle = (slug) => (slug.split('_')[1] || '').replace(/[^a-z0-9-]/gi, '').replace(/-/g, ' ').trim();
 
 function selfcheck() {
   const ok = (c, msg) => { console.log((c ? 'OK   ' : 'FAIL ') + msg); if (!c) process.exitCode = 1; };
-  const at = (iso, i) => publishAt(Date.parse(iso), i).toISOString();
+  const at = (iso, taken) => publishAt(Date.parse(iso), taken).toISOString();
   ok(at('2026-11-29T21:10:00Z') === '2026-11-30T00:00:00.000Z', '06:10 KST → 당일 09:00');
   ok(at('2026-11-29T00:20:00Z') === '2026-11-29T00:35:00.000Z', '09:20 KST → 15분 뒤');
   ok(at('2026-11-29T15:30:00Z') === '2026-11-30T00:00:00.000Z', '00:30 KST → 그날 09:00');
-  ok(at('2026-11-29T21:10:00Z', 1) === '2026-11-30T00:30:00.000Z', '두 번째 글은 30분 뒤');
+  ok(at('2026-11-29T21:10:00Z', ['2026-11-30T00:00:00.000Z']) === '2026-11-30T00:30:00.000Z', '같은 시각이 잡혀 있으면 30분 뒤');
   ok(kstDate(Date.parse('2026-11-29T15:00:00Z')) === '2026-11-30', 'KST 자정 경계');
   ok(cleanHtml('<h2>제목 A</h2>\n<p>본문</p><!-- x -->', '제목 A') === '<p>본문</p>', '제목 h2·주석 제거');
   ok(cleanHtml('<h2>요약</h2><p>a</p><h2>방법</h2>', '제목') === '<h2>요약</h2><p>a</p><h2>방법</h2>', '소제목 h2는 유지');
@@ -158,7 +181,12 @@ function selfcheck() {
   const post = { title: '에너지바우처 신청 마감 12월 31일', meta: { sources: ['x'], deadline: '2026-12-31' }, content: '<p>' + '가'.repeat(1200) + '</p><a href="https://www.energyv.or.kr">공지</a>' };
   ok(lint(post).length === 0, '정상 글은 검사 통과');
   ok(lint({ ...post, content: '<p>짧음</p>' }).length === 2, '짧고 출처 없는 글은 걸림');
+  ok(exaggerations('무조건 받을 수 있는 건 아니에요').length === 0 && exaggerations('신청하면 무조건 받습니다').length === 1, '과장 표현: 부정문은 통과');
   ok(desiredContent(post, '2026-12-31') === post.content && desiredContent(post, '2027-01-01').startsWith('<p><strong>안내:'), '마감 안내는 다음 날부터');
+  const now = Date.parse('2026-11-30T00:00:00Z');
+  ok(!isStale('2026-11-29_a', {}, now) && isStale('2026-11-26_a', {}, now) && isStale('2026-11-30_a', { deadline: '2026-11-29' }, now), '오래된 글·마감 지난 글은 초안');
+  ok(isDup({ title: 'A', status: 'SCHEDULED' }, ['A'], now) && !isDup({ title: 'A', status: 'LIVE', published: '2026-11-20T00:00:00Z' }, ['A'], now) && !isDup({ status: 'DRAFT' }, ['A'], now), '중복 판정');
+  ok(isPermanent({ status: 400 }) && !isPermanent({ status: 429 }) && !isPermanent({ status: 503 }) && !isPermanent(new Error('fetch failed')), '영구/일시 오류 구분');
 }
 
 if (arg('selfcheck')) {
@@ -179,57 +207,78 @@ if (arg('selfcheck')) {
   const today = kstDate(now);
   const q = path.join(REPO, 'blog_queue');
   const fmt = (t) => new Date(t).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const posts = `/blogs/${BLOG}/posts`;
   try {
     // 1) 새 글 올리기
     const slugs = argVal('slug') ? [argVal('slug')] : fs.readdirSync(q).sort().filter((x) => !st.posts[x] && !st.failed[x] && fs.existsSync(path.join(q, x, 'post.html')));
-    // 상태 커밋이 실패했던 경우 같은 글을 두 번 올리지 않도록 Blogger에 같은 제목(또는 주소용 제목)이 있는지 먼저 본다
-    const existing = slugs.length ? ((await api('GET', `/blogs/${BLOG}/posts?status=live&status=scheduled&status=draft&view=ADMIN&fetchBodies=false&maxResults=100&fields=items(id,title,status,url)`))?.items || []) : [];
-    let n = 0;
+    // 상태 커밋이 실패했던 경우 같은 글을 두 번 올리지 않도록 Blogger에 같은 글이 있는지 먼저 본다
+    const existing = slugs.length ? ((await api('GET', `${posts}?status=live&status=scheduled&status=draft&view=ADMIN&fetchBodies=false&maxResults=100&fields=items(id,title,status,url,published)`))?.items || []) : [];
     for (const slug of slugs) {
       try {
         const post = readPost(slug);
         const content = desiredContent(post, today);
         const problems = lint(post);
-        const dup = existing.find((x) => [post.title.trim(), slugTitle(slug)].includes(x.title.trim()));
-        const at = publishAt(now, n);
+        const stale = isStale(slug, post.meta, now);
+        const hold = problems.length > 0 || stale;
         const tmpTitle = slugTitle(slug) || post.title; // 영문 제목으로 만들어 주소를 고정한 뒤 한글 제목으로 바꾼다
-        const p = dup || await api('POST', `/blogs/${BLOG}/posts/${problems.length ? '?isDraft=true' : ''}`, { title: tmpTitle, content, labels: post.labels, ...(problems.length ? {} : { published: at.toISOString() }) });
-        st.posts[slug] = { title: post.title, at: at.toISOString(), id: p.id, url: p.url, status: p.status, hash: sha(tmpTitle + content) };
-        saveState(st); // 제목 변경 전에 먼저 기록: 여기서 죽어도 다음 실행이 중복 생성하지 않고 아래 갱신 단계에서 제목을 고친다
+        const dup = existing.find((x) => isDup(x, [post.title.trim(), tmpTitle], now));
+        const at = publishAt(now, Object.values(st.posts).filter((d) => !d.draft).map((d) => d.at));
+        const p = dup || await api('POST', `${posts}/${hold ? '?isDraft=true' : ''}`, { title: tmpTitle, content, labels: post.labels, ...(hold ? {} : { published: at.toISOString() }) });
+        // 제목 변경 전에 먼저 기록: 여기서 죽어도 다음 실행이 중복 생성하지 않고 갱신 단계(hash 불일치)에서 제목을 고친다
+        st.posts[slug] = { title: post.title, at: at.toISOString(), id: p.id, url: p.url, status: p.status, draft: hold, hash: postHash(tmpTitle, content, post.labels), remote: p.content ? sha(p.content) : undefined };
+        saveState(st);
         if (dup) { console.log(`이미 Blogger에 있음 → 기록만: ${post.title}`); continue; }
         if (tmpTitle !== post.title) {
-          const r = await api('PATCH', `/blogs/${BLOG}/posts/${p.id}`, { title: post.title });
-          Object.assign(st.posts[slug], { url: r?.url || p.url, status: r?.status || p.status, hash: sha(post.title + content) });
+          let r = null;
+          for (let k = 0; k < 2 && !r; k++) r = await api('PATCH', `${posts}/${p.id}`, { title: post.title }).catch((e) => { console.warn('제목 변경 실패:', e.message); return null; });
+          if (r) Object.assign(st.posts[slug], { url: r.url || p.url, status: r.status, hash: postHash(post.title, content, post.labels), remote: sha(r.content || '') });
+          else await notify(`⚠️ 제목 변경 실패: "${tmpTitle}" → "${post.title}". 다음 실행에서 자동 재시도합니다.`);
           saveState(st);
         }
-        if (problems.length) {
-          await notify(`🛑 검수 필요(자동 공개 안 함): ${post.title}\n문제: ${problems.join(', ')}\nBlogger 앱 초안에서 고쳐 게시하거나 삭제하세요.`);
-          code = 1;
+        if (hold) {
+          const why = [...problems, ...(stale ? ['날짜가 지났거나 마감이 지난 글'] : [])];
+          await notify(`🛑 검수 필요(자동 공개 안 함): ${post.title}\n이유: ${why.join(', ')}\nBlogger 앱 초안에서 고쳐 게시하거나 삭제하세요.`);
         } else {
-          n++;
-          await notify(`✅ ${fmt(at)} 자동 공개 예약: ${post.title}\n${st.posts[slug].url || ''}\n고치려면 Blogger 앱에서 수정, 막으려면 삭제.`);
+          await notify(`✅ ${fmt(at)} 자동 공개 예약: ${post.title}\n${st.posts[slug].url || ''}`);
         }
       } catch (e) {
         if (e instanceof LoginError) throw e;
-        st.failed[slug] = e.message.slice(0, 300); // 이 글만 건너뛰고 다음 글은 계속 (큐 막힘 방지)
-        saveState(st);
-        await notify(`❌ Blogger 업로드 실패(이 글은 건너뜀): ${slug}\n${e.message.slice(0, 400)}`);
         code = 1;
+        if (st.posts[slug]) { console.warn(`업로드는 됐고 후처리 실패(다음 실행에 갱신): ${slug}: ${e.message}`); continue; }
+        if (isPermanent(e)) {
+          st.failed[slug] = e.message.slice(0, 300); // 이 글만 건너뛰고 다음 글은 계속 (큐 막힘 방지)
+          saveState(st);
+          await notify(`❌ Blogger 업로드 실패(이 글은 건너뜀, 원고 확인 필요): ${slug}\n${e.message.slice(0, 400)}`);
+        } else {
+          await notify(`⚠️ Blogger 일시 오류, 다음 실행에서 자동 재시도: ${slug}\n${e.message.slice(0, 300)}`);
+        }
       }
     }
     if (!slugs.length) console.log('새 글 없음');
 
-    // 2) 이미 올린 글 갱신: 원고 수정 push, 제목 변경 미완료, 마감 안내
+    // 2) 이미 올린 글 갱신: 원고 수정 push, 제목 변경 미완료, 마감 안내. Blogger 앱에서 고친 글은 건드리지 않는다
     for (const [slug, d] of Object.entries(st.posts)) {
-      if (!d.id || slugs.includes(slug) || !fs.existsSync(path.join(q, slug, 'post.html'))) continue;
+      if (!d.id || d.manual || d.status === 'DELETED' || slugs.includes(slug) || !fs.existsSync(path.join(q, slug, 'post.html'))) continue;
       try {
         const post = readPost(slug);
         const content = desiredContent(post, today);
-        const h = sha(post.title + content);
+        const h = postHash(post.title, content, post.labels);
+        if (!d.remote) { const cur = await api('GET', `${posts}/${d.id}?view=ADMIN`); d.remote = cur ? sha(cur.content || '') : undefined; if (!cur) d.status = 'DELETED'; saveState(st); if (!cur) continue; }
         if (d.hash === h) continue;
-        const r = await api('PATCH', `/blogs/${BLOG}/posts/${d.id}`, { title: post.title, content, labels: post.labels });
-        if (!r) { console.log(`Blogger에서 삭제된 글 → 갱신 중단: ${slug}`); d.hash = h; d.status = 'DELETED'; saveState(st); continue; }
-        Object.assign(d, { title: post.title, hash: h, url: r.url || d.url, status: r.status });
+        const problems = lint(post);
+        if (problems.length) {
+          if (d.blocked !== h) { d.blocked = h; saveState(st); await notify(`🛑 원고 수정본이 품질 검사에 걸려 반영 안 함: ${post.title}\n이유: ${problems.join(', ')}`); }
+          continue;
+        }
+        const cur = await api('GET', `${posts}/${d.id}?view=ADMIN`);
+        if (!cur) { console.log(`Blogger에서 삭제된 글 → 갱신 중단: ${slug}`); d.status = 'DELETED'; saveState(st); continue; }
+        if (sha(cur.content || '') !== d.remote) {
+          d.manual = true; saveState(st);
+          await notify(`ℹ️ Blogger 앱에서 직접 고친 글이라 자동 갱신(원고 반영·마감 안내)을 멈춥니다: ${post.title}`);
+          continue;
+        }
+        const r = await api('PATCH', `${posts}/${d.id}`, { title: post.title, content, labels: post.labels });
+        Object.assign(d, { title: post.title, hash: h, remote: sha(r.content || ''), url: r.url || d.url, status: r.status });
         saveState(st);
         console.log(`Blogger 글 갱신: ${post.title}`);
       } catch (e) {
@@ -238,10 +287,10 @@ if (arg('selfcheck')) {
       }
     }
 
-    // 3) 오늘 글이 없으면 아침(08~12시 KST) 확인 때 1번 알림: 작성 루틴이 사용량 한도 등으로 실패한 경우
+    // 3) 오늘 글이 없으면 아침(08~13시 KST) 확인 때 1번 알림: 작성 루틴이 사용량 한도 등으로 실패한 경우
     const kstHour = new Date(now + 9 * 3600000).getUTCHours();
     const hasToday = Object.values(st.posts).some((d) => kstDate(Date.parse(d.at)) === today) || fs.readdirSync(q).some((x) => x.startsWith(today));
-    if (!hasToday && kstHour >= 8 && kstHour < 12 && st.missingAlerted !== today) {
+    if (!hasToday && kstHour >= 8 && kstHour < 13 && st.missingAlerted !== today) {
       await notify(`⚠️ 오늘(${today}) 블로그 글이 아직 없어요. 작성 루틴이 실패했을 수 있습니다. https://claude.ai/code/routines 에서 blog-writer를 "지금 실행"하거나 Claude에게 "오늘 블로그 글 써줘"라고 하세요.`);
       st.missingAlerted = today;
       saveState(st);
@@ -254,7 +303,7 @@ if (arg('selfcheck')) {
   // 4) 애드센스 신청 시점 알림 (1회): 공개 글 20개 이상 + 첫 글 후 30일 이상. 발행을 막지 않도록 맨 뒤 + 별도 try
   if (!st.adsenseNotified && code !== 2) {
     try {
-      const live = await api('GET', `/blogs/${BLOG}/posts?status=LIVE&maxResults=500&fetchBodies=false&fields=items(published)`);
+      const live = await api('GET', `${posts}?status=LIVE&maxResults=500&fetchBodies=false&fields=items(published)`);
       const dates = (live?.items || []).map((x) => Date.parse(x.published));
       const days = dates.length ? (now - Math.min(...dates)) / 86400000 : 0;
       console.log(`애드센스 체크: 공개 글 ${dates.length}개, 운영 ${Math.floor(days)}일`);
@@ -265,5 +314,5 @@ if (arg('selfcheck')) {
       }
     } catch (e) { console.warn('애드센스 체크 실패(무시):', e.message); }
   }
-  process.exit(code);
+  process.exit(process.exitCode || code);
 }
