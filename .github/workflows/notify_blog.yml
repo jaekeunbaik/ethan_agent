@@ -22,7 +22,7 @@ jobs:
           d=$(dirname "$f"); slug=$(basename "$d")
           title=$(jq -r '.title // "제목 없음"' "$d/meta.json" 2>/dev/null)
           unv=$(jq -r '(.unverified // []) | length' "$d/meta.json" 2>/dev/null)
-          msg="📝 블로그 초안 도착: ${title}
+          msg="📝 오늘 글 작성됨 (Blogger에 09:00 자동 공개 예약): ${title}
         미확인 항목: ${unv:-?}개
         글(Raw, Blogger에 자동 업로드됨): https://raw.githubusercontent.com/${REPO}/master/${f}
         메타: https://github.com/${REPO}/blob/master/${d}/meta.json
