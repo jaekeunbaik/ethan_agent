@@ -111,12 +111,21 @@ function cleanHtml(html, title) {
 }
 // 대표 이미지: src/render_blog_cover.ts 가 만든 blog_assets/<slug>.jpg (공개 저장소 → jsDelivr CDN)
 // 주소는 커밋 SHA로 고정(@master는 jsDelivr가 최대 12시간 옛 커밋을 가리켜 새 이미지가 깨질 수 있음). 한 번 정한 주소는 state에 저장해 계속 씀
+// 파일명에 표지 내용 해시를 넣어 카드가 바뀌면 새 파일·새 주소가 된다 (render_blog_cover.ts 와 같은 계산)
+function coverFile(slug) {
+  try {
+    const c = JSON.parse(fs.readFileSync(path.join(REPO, 'sns_queue', slug, 'card.json'), 'utf8'));
+    if (!c.slides?.length) return '';
+    return `${slug}-${crypto.createHash('sha1').update(JSON.stringify([c.slides[0], c.tags || []])).digest('hex').slice(0, 8)}.jpg`;
+  } catch { return ''; }
+}
 let head;
 function coverUrl(slug, pinned) {
-  if (pinned) return pinned;
-  if (!fs.existsSync(path.join(REPO, 'blog_assets', `${slug}.jpg`))) return '';
+  const f = coverFile(slug);
+  if (!f || !fs.existsSync(path.join(REPO, 'blog_assets', f))) return pinned || '';
+  if (pinned && pinned.endsWith('/' + encodeURIComponent(f))) return pinned;
   head ||= execSync('git rev-parse HEAD', { cwd: REPO }).toString().trim();
-  return `https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@${head}/blog_assets/${encodeURIComponent(slug)}.jpg`;
+  return `https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@${head}/blog_assets/${encodeURIComponent(f)}`;
 }
 function readPost(slug, pinned) {
   try {
@@ -128,7 +137,7 @@ function readPost(slug, pinned) {
     try { tag = (JSON.parse(fs.readFileSync(path.join(REPO, 'sns_queue', slug, 'card.json'), 'utf8')).tags || [])[0] || ''; } catch { /* 태그 없음 */ }
     const labels = [meta.category || tag.replace(/^#/, '')].filter(Boolean);
     const img = coverUrl(slug, pinned);
-    const content = (img ? `<p><img src="${img}" alt="${(meta.title || '').replace(/"/g, '&quot;')} 요약 카드" width="1080" height="1080" style="max-width:100%;height:auto"></p>\n` : '') + body;
+    const content = (img ? `<p><img src="${img}" alt="${(meta.title || '').replace(/"/g, '&quot;')} 요약 카드" width="1080" height="1080" style="display:block;width:100%;max-width:440px;height:auto;margin:0 auto"></p>\n` : '') + body;
     return { meta, title: meta.title || '', body, content, labels, cover: img || undefined, images: img ? [{ url: img }] : undefined };
   } catch (e) { throw Object.assign(e, { permanent: true }); }
 }
@@ -137,12 +146,13 @@ function readPost(slug, pinned) {
 function exaggerations(text) {
   const out = [];
   for (const m of text.matchAll(/(무조건|100%|반드시)\s*(받|환급|지급|돌려받)/g)) {
-    if (!/(아니|않|없|못)/.test(text.slice(m.index, m.index + m[0].length + 20))) out.push(m[0]);
+    const rest = text.slice(m.index + m[0].length).split(/[.!?\n]/)[0].slice(0, 20); // 같은 문장 안에서만 부정 확인
+    if (!/(아니|않|없|못)/.test(rest)) out.push(m[0]);
   }
   return out;
 }
 // 품질 검사: 하나라도 걸리면 자동 공개하지 않는다 (사람이 봐야 하는 유일한 경우)
-function lint(post) {
+function lint(post, strict = false) {
   const e = [];
   const text = post.content.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
   if (!post.title || post.title.length < 10) e.push('제목 없음/너무 짧음');
@@ -152,6 +162,8 @@ function lint(post) {
   const first = ((post.body ?? post.content).match(/^\s*<p>([\s\S]*?)<\/p>/) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
   if (first.length < 60 || first.length > 180 || /요약\s*:/.test(first)) e.push(`첫 문장 규칙 위반(${first.length}자)`);
   if (!/<p>\s*기준:/.test(post.content)) e.push('"기준:" 출처 줄 없음');
+  // 새 글: 정책브리핑(korea.kr) 요약만으로는 부족, 담당 기관 1차 출처가 하나는 있어야 한다
+  if (strict && !/href="https:\/\/(?!www\.korea\.kr)[^"\/]*(\.go\.kr|\.or\.kr|krx\.co\.kr)\/[^"#?\s]+/.test(post.content)) e.push('담당 기관 1차 출처 없음(정책브리핑만 있음)');
   if (!(post.meta.sources || []).length) e.push('meta.sources 비어 있음');
   if (/<(script|style|iframe|h1)\b/i.test(post.content)) e.push('금지 태그(script/style/iframe/h1)');
   const ex = exaggerations(text);
@@ -160,10 +172,14 @@ function lint(post) {
 }
 
 // 마감일 지난 글: 맨 위에 안내
+let recurring;
 function desiredContent(post, today) {
   const d = post.meta.deadline;
   if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d) || d >= today) return post.content;
-  return `<p><strong>안내:</strong> 이 글의 신청은 ${d}에 마감되었습니다. 다음 일정이 공지되면 이 글을 고칩니다.</p>\n` + post.content;
+  // 해마다 돌아오는 calendar 주제만 "이 글을 고칩니다"(같은 글 재사용 규칙), 나머지는 공식 사이트 안내
+  try { recurring ||= new Set(JSON.parse(fs.readFileSync(path.join(REPO, 'blog', 'calendar.json'), 'utf8')).topics.filter((t) => (t.window || []).length).map((t) => t.id)); } catch { recurring = new Set(); }
+  const next = recurring.has(post.meta.topicId) ? '내년 일정이 공지되면 이 글을 고칩니다.' : '다음 일정은 공식 사이트에서 확인하세요.';
+  return `<p><strong>안내:</strong> 이 글의 신청은 ${d}에 마감되었습니다. ${next}</p>\n` + post.content;
 }
 const postHash = (title, content, labels) => sha(title + '\n' + content + '\n' + labels.join(','));
 
@@ -200,6 +216,8 @@ function selfcheck() {
   ok(lint({ ...post, content: good.replace('/info/support_info.do', '') }).some((x) => x.includes('첫 화면')), '첫 화면 URL만 있으면 걸림');
   ok(lint({ ...post, body: '<p>한 줄 요약: ' + '가'.repeat(90) + '</p>' }).some((x) => x.includes('첫 문장')), '"한 줄 요약:" 라벨은 걸림');
   ok(exaggerations('무조건 받을 수 있는 건 아니에요').length === 0 && exaggerations('신청하면 무조건 받습니다').length === 1, '과장 표현: 부정문은 통과');
+  ok(exaggerations('무조건 받습니다. 서류는 필요 없어요').length === 1, '과장 표현: 다음 문장의 부정은 무시');
+  ok(!lint(post, true).some((x) => x.includes('1차 출처')) && lint({ ...post, content: good.replace('https://www.energyv.or.kr/info/support_info.do', 'https://www.korea.kr/news/x.do') }, true).some((x) => x.includes('1차 출처')), '새 글은 정책브리핑 외 1차 출처 필요');
   ok(desiredContent(post, '2026-12-31') === post.content && desiredContent(post, '2027-01-01').startsWith('<p><strong>안내:'), '마감 안내는 다음 날부터');
   const now = Date.parse('2026-11-30T00:00:00Z');
   ok(!isStale('2026-11-29_a', {}, now) && isStale('2026-11-26_a', {}, now) && isStale('2026-11-30_a', { deadline: '2026-11-29' }, now), '오래된 글·마감 지난 글은 초안');
@@ -207,7 +225,11 @@ function selfcheck() {
   ok(isPermanent({ status: 400 }) && !isPermanent({ status: 429 }) && !isPermanent({ status: 503 }) && !isPermanent(new Error('fetch failed')), '영구/일시 오류 구분');
 }
 
-if (arg('selfcheck')) {
+if (arg('covers-needed')) {
+  // 워크플로가 폰트 설치·빌드를 할지 정할 때 씀: 렌더가 필요한 표지 수 출력
+  const need = fs.readdirSync(path.join(REPO, 'blog_queue')).filter((s) => { const f = coverFile(s); return f && !fs.existsSync(path.join(REPO, 'blog_assets', f)); });
+  console.log(need.length);
+} else if (arg('selfcheck')) {
   selfcheck();
 } else if (arg('login')) {
   await login();
@@ -235,7 +257,7 @@ if (arg('selfcheck')) {
       try {
         const post = readPost(slug);
         const content = desiredContent(post, today);
-        const problems = lint(post);
+        const problems = lint(post, true);
         const stale = isStale(slug, post.meta, now);
         const tmpTitle = slugTitle(slug) || post.title; // 영문 제목으로 만들어 주소를 고정한 뒤 한글 제목으로 바꾼다
         let dup = existing.find((x) => isDup(x, [post.title.trim(), tmpTitle], now));
@@ -248,7 +270,7 @@ if (arg('selfcheck')) {
         st.posts[slug] = { title: post.title, category: post.meta.category, cover: post.cover, at: at.toISOString(), id: p.id, url: p.url, status: p.status, draft: hold, hash: postHash(tmpTitle, content, post.labels), remote: p.content ? sha(p.content) : undefined };
         saveState(st);
         if (dup) { console.log(`이미 Blogger에 있음 → 기록만: ${post.title}`); continue; }
-        if (tmpTitle !== post.title) {
+        if (tmpTitle !== post.title && !hold) { // 초안은 공개될 때 주소가 정해지므로 공개 후에 한글 제목으로 바꾼다
           let r = null;
           for (let k = 0; k < 2 && !r; k++) r = await api('PATCH', `${posts}/${p.id}`, { title: post.title }).catch((e) => { console.warn('제목 변경 실패:', e.message); return null; });
           if (r) Object.assign(st.posts[slug], { url: r.url || p.url, status: r.status, hash: postHash(post.title, content, post.labels), remote: sha(r.content || '') });
@@ -282,7 +304,20 @@ if (arg('selfcheck')) {
       try {
         const post = readPost(slug, d.cover);
         const content = desiredContent(post, today);
-        const h = postHash(post.title, content, post.labels);
+        // 초안인 동안은 영문 제목 유지(공개 시점에 주소가 정해짐). 사람이 앱에서 공개했으면 제목만 한글로 바꾸고 이후 자동 갱신은 멈춘다
+        if (d.draft) {
+          const cur = await api('GET', `${posts}/${d.id}?view=ADMIN`);
+          if (!cur) { d.status = 'DELETED'; saveState(st); continue; }
+          if (cur.status !== 'DRAFT') {
+            const r = await api('PATCH', `${posts}/${d.id}`, { title: post.title });
+            Object.assign(d, { draft: false, manual: true, status: r.status, url: r.url || cur.url, remote: sha(r.content || '') });
+            saveState(st);
+            console.log(`앱에서 공개된 초안 → 제목만 한글로: ${post.title}`);
+            continue;
+          }
+        }
+        const title = d.draft ? (slugTitle(slug) || post.title) : post.title;
+        const h = postHash(title, content, post.labels);
         if (!d.remote) { const cur = await api('GET', `${posts}/${d.id}?view=ADMIN`); d.remote = cur ? sha(cur.content || '') : undefined; if (!cur) d.status = 'DELETED'; saveState(st); if (!cur) continue; }
         if (d.hash === h) continue;
         const problems = lint(post);
@@ -297,7 +332,7 @@ if (arg('selfcheck')) {
           await notify(`ℹ️ Blogger 앱에서 직접 고친 글이라 자동 갱신(원고 반영·마감 안내)을 멈춥니다: ${post.title}`);
           continue;
         }
-        const r = await api('PATCH', `${posts}/${d.id}`, { title: post.title, content, labels: post.labels, images: post.images });
+        const r = await api('PATCH', `${posts}/${d.id}`, { title, content, labels: post.labels, images: post.images });
         Object.assign(d, { title: post.title, category: post.meta.category, cover: post.cover, hash: h, remote: sha(r.content || ''), url: r.url || d.url, status: r.status });
         saveState(st);
         console.log(`Blogger 글 갱신: ${post.title}`);
@@ -308,6 +343,11 @@ if (arg('selfcheck')) {
           d.at = when.toISOString();
           Object.assign(d, { draft: false, status: pub.status, url: pub.url || d.url, remote: sha(pub.content || r.content || '') });
           saveState(st);
+          if (title !== post.title) { // 공개(주소 확정) 뒤 한글 제목으로
+            const t = await api('PATCH', `${posts}/${d.id}`, { title: post.title });
+            Object.assign(d, { hash: postHash(post.title, content, post.labels), remote: sha(t.content || ''), url: t.url || d.url });
+            saveState(st);
+          }
           await notify(`✅ 고친 원고가 검사를 통과해 ${fmt(when)} 공개 예약: ${post.title}
 ${d.url || ''}`);
         }
