@@ -33,6 +33,18 @@
    "draft": false,
    "hash": "fc58e1c8dae1",
    "remote": "e17142251161"
+  },
+  "2026-12-01_pension-saving-dec": {
+   "title": "연금저축·IRP 세액공제 한도 900만원, 연말 납입 전 체크 (2026)",
+   "category": "연말정산·세금",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@e993684fb4a885204bd66a584751f02853e49d2e/blog_assets/2026-12-01_pension-saving-dec-cdd3eff3.jpg",
+   "at": "2026-12-01T00:00:00.000Z",
+   "id": "3168984511823043555",
+   "url": "https://e-dohan.blogspot.com/2026/12/pension-saving-dec.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "72673eb0eb1a",
+   "remote": "18913b422b6b"
   }
  },
  "failed": {}
