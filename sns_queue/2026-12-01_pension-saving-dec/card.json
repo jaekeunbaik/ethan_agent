@@ -1,0 +1,18 @@
+{
+ "topic": "연금저축·IRP 세액공제 한도",
+ "approved": false,
+ "sources": [
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875",
+  "https://call.nts.go.kr/call/qna/selectQnaInfo.do?mi=1318&ctgId=CTG11905",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=&lsJoLnkSeq=1021863203"
+ ],
+ "tags": ["#연금저축", "#IRP", "#세액공제", "#연말정산"],
+ "thread_text": "연금저축·IRP 세액공제 한도를 정리했어요.\n\n1. 연금저축 단독은 연 600만 원까지\n2. IRP와 합산하면 연 900만 원까지\n3. 총급여 5,500만 원 이하 15%, 초과 12%\n\n개인 상황에 따라 달라질 수 있어 홈택스에서 확인하세요.\n\n자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "연금저축은 600만 원, IRP와 합산 900만 원까지 세액공제 대상이에요. 총급여 5,500만 원 이하는 15%, 초과는 12%. 연말 전에 올해 납입액부터 확인하세요.\n\n#연금저축 #IRP #세액공제 #연말정산 #절세 #생활정보",
+ "slides": [
+  { "slideNumber": 1, "type": "COVER", "title": "연금저축·IRP\n세액공제 한도", "subtitle": "연말 전에 납입액부터 확인", "contentLines": ["국세청 안내 기준"] },
+  { "slideNumber": 2, "type": "BODY", "title": "인정 한도", "contentLines": ["연금저축 단독 연 600만 원", "IRP 합산 연 900만 원", "초과분은 공제 안 돼요", "회사 부담금은 제외"], "highlightText": "합산 900만 원까지" },
+  { "slideNumber": 3, "type": "BODY", "title": "공제율", "contentLines": ["총급여 5,500만 원 이하 15%", "초과하면 12%", "실제 공제는 산출세액 내", "지방소득세는 별도"], "highlightText": "15% 또는 12%" },
+  { "slideNumber": 4, "type": "CTA", "title": "자세한 방법은 블로그에", "subtitle": "저장해두고 필요할 때 꺼내 보세요", "contentLines": ["한도와 공제율 표", "계산 예시와 확인 순서", "자주 하는 실수 모음"] }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "topicId": "pension-saving-dec",
+ "title": "연금저축·IRP 세액공제 한도 900만원, 연말 납입 전 체크 (2026)",
+ "category": "연말정산·세금",
+ "createdAt": "2026-12-01",
+ "deadline": null,
+ "sources": [
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875",
+  "https://call.nts.go.kr/call/qna/selectQnaInfo.do?mi=1318&ctgId=CTG11905",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=&lsJoLnkSeq=1021863203"
+ ],
+ "unverified": [
+  "올해분 납입 마감일(12월 31일)과 금융회사별 입금 마감 시각 - 공식 페이지에서 직접 확인 못해 본문에 날짜 미기재",
+  "국세청 Q&A 한도 설명(50세 이상 별도 한도 등)은 구버전 표기로 보여 본문 제외, 법령 조문 기준 600만/900만 사용",
+  "ISA 전환 추가 한도의 세부 적용 요건"
+ ],
+ "selfCheck": "금액·공제율은 소득세법 조문(시행 2026.7.1)과 국세청 안내 2건으로 교차 확인, 계산 예시는 단순 곱셈이며 개인별 차이 고지, 수익률·권유 표현 없음, 날짜 미확인 항목 제외"
+}
