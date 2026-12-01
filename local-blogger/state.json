@@ -45,6 +45,18 @@
    "draft": false,
    "hash": "72673eb0eb1a",
    "remote": "18913b422b6b"
+  },
+  "2026-12-02_donation-deduction": {
+   "title": "연말 기부금 세액공제율 15·30%, 고향사랑기부금 구간 정리 (2026)",
+   "category": "연말정산·세금",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@cd3293226799c70d7c4c4eac5bd269bca9a0678e/blog_assets/2026-12-02_donation-deduction-21d5f919.jpg",
+   "at": "2026-12-02T00:00:00.000Z",
+   "id": "2016272559459950564",
+   "url": "https://e-dohan.blogspot.com/2026/12/donation-deduction.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "3ad4820740e8",
+   "remote": "49478e1dc84a"
   }
  },
  "failed": {}
