@@ -1,0 +1,20 @@
+{
+ "topicId": "donation-deduction",
+ "title": "연말 기부금 세액공제율 15·30%, 고향사랑기부금 구간 정리 (2026)",
+ "category": "연말정산·세금",
+ "createdAt": "2026-12-02",
+ "deadline": null,
+ "sources": [
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239040&mi=40978",
+  "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1347697",
+  "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1347979",
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148974171"
+ ],
+ "unverified": [
+  "기부금 종류별 공제 한도(일반 30%, 종교단체 10%, 고향사랑 2,000만원 등) - 국세청 해당 페이지에 없어 본문 제외",
+  "12월 31일 기부·결제 마감 시각 및 카드결제일 기준 - 공식 페이지 미확인, 본문에 날짜 미기재",
+  "고향사랑기부금 지방소득세 포함 공제율(44% 등) - 공식 1차 페이지 직접 확인 못함",
+  "2027년 1월 시행 예정 고향사랑기부 비수도권 우대 공제율(2026 세제개편안) - 확정 아님, 본문 제외"
+ ],
+ "selfCheck": "공제율은 국세청 기부금 세액공제 안내 페이지와 정책브리핑(국세청 기사)로 교차 확인, 한도·마감시각 등 미확인은 본문 제외, 계산 예시는 단순 곱셈이며 개인차 고지, 단정·과장 표현 없음"
+}

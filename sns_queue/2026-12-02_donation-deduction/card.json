@@ -1,0 +1,18 @@
+{
+ "topic": "연말 기부금 세액공제",
+ "approved": false,
+ "sources": [
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239040&mi=40978",
+  "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1347979",
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148974171"
+ ],
+ "tags": ["#기부금", "#세액공제", "#고향사랑", "#연말정산"],
+ "thread_text": "연말 기부금 세액공제를 정리했어요.\n\n1. 일반·특례기부금은 1천만 원 이하 15%, 초과분 30%\n2. 고향사랑기부금은 10만 원 초과~20만 원 이하 40%\n3. 고향사랑기부금은 본인 명의분만 공제\n\n개인 상황에 따라 달라질 수 있어 홈택스에서 확인하세요.\n\n자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "일반·특례기부금은 1천만 원 이하 15%, 초과분 30%. 고향사랑기부금은 본인 명의분만 공제돼요. 올해 기부 영수증부터 챙겨 두세요.\n\n#기부금 #세액공제 #고향사랑기부제 #연말정산 #절세 #생활정보",
+ "slides": [
+  { "slideNumber": 1, "type": "COVER", "title": "연말 기부금\n세액공제", "subtitle": "영수증부터 챙겨 두세요", "contentLines": ["국세청 안내 기준"] },
+  { "slideNumber": 2, "type": "BODY", "title": "일반 기부금 공제율", "contentLines": ["1천만 원 이하 15%", "1천만 원 초과분 30%", "특례·일반·우리사주 해당", "실제 공제는 한도 안에서"], "highlightText": "15% 그리고 30%" },
+  { "slideNumber": 3, "type": "BODY", "title": "고향사랑기부금", "contentLines": ["10만 원 이하 100/110", "10~20만 원 이하 40%", "20만 원 초과분 15%", "본인 명의분만 공제"], "highlightText": "본인 명의만" },
+  { "slideNumber": 4, "type": "CTA", "title": "자세한 방법은 블로그에", "subtitle": "저장해두고 필요할 때 꺼내 보세요", "contentLines": ["종류별 공제율 표", "계산 예시와 확인 순서", "자주 하는 실수 모음"] }
+ ]
+}
