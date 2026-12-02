@@ -57,6 +57,18 @@
    "draft": false,
    "hash": "3ad4820740e8",
    "remote": "49478e1dc84a"
+  },
+  "2026-12-03_small-biz-voucher": {
+   "title": "소상공인 경영안정 바우처 12월 18일 마감, 최대 25만 원 신청 방법",
+   "category": "정부지원금",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@f35d36fb8bdac9c033f18e6131da5848216391ed/blog_assets/2026-12-03_small-biz-voucher-7e05e33f.jpg",
+   "at": "2026-12-03T00:00:00.000Z",
+   "id": "7993219360942106650",
+   "url": "https://e-dohan.blogspot.com/",
+   "status": "DRAFT",
+   "draft": true,
+   "hash": "7c5dfc5f5cb2",
+   "remote": "06b4568816b5"
   }
  },
  "failed": {}
