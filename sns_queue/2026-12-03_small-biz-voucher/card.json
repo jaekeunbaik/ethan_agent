@@ -1,0 +1,15 @@
+{
+ "topic": "small-biz-voucher",
+ "approved": false,
+ "sources": ["https://www.korea.kr/news/policyNewsView.do?newsId=148958616", "https://www.korea.kr/news/policyNewsView.do?newsId=148959666"],
+ "tags": ["#소상공인", "#경영안정", "#바우처", "#신청마감", "#생활정보"],
+ "thread_text": "소상공인 경영안정 바우처 신청이 12월 18일(금) 18시에 마감돼요. 연매출 1억 400만 원 미만, 2025년 12월 31일 이전 개업한 영업 중 사업자가 대상이고 사업체당 최대 25만 원입니다. 예산이 소진되면 조기 마감될 수 있어요. 자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "소상공인 경영안정 바우처, 12월 18일 18시 마감. 연매출 1억 400만 원 미만 사업체에 최대 25만 원. 예산 소진 시 조기 마감될 수 있어요. 자세한 내용은 블로그에서 확인하세요.\n#소상공인 #경영안정바우처 #신청마감 #지원금 #생활정보 #EDOHAN",
+ "slides": [
+  {"slideNumber": 1, "type": "COVER", "title": "소상공인 바우처\n12월 18일 마감", "subtitle": "최대 25만 원, 신청 전 체크"},
+  {"slideNumber": 2, "type": "BODY", "title": "지원 내용", "contentLines": ["사업체당 최대 25만 원", "카드사로 바우처 지급", "결제 시 자동 차감", "통신비는 사용 불가"]},
+  {"slideNumber": 3, "type": "BODY", "title": "신청 대상", "contentLines": ["연매출 1억 400만 원 미만", "2025년 12월 31일 이전 개업", "신청일 기준 영업 중", "1인당 사업체 1곳만"]},
+  {"slideNumber": 4, "type": "BODY", "title": "마감과 신청", "contentLines": ["12월 18일(금) 18시까지", "예산 소진 시 조기 마감", "소상공인24에서 신청"]},
+  {"slideNumber": 5, "type": "CTA", "title": "블로그에서 더 보기", "subtitle": "e-dohan.blogspot.com", "contentLines": ["신청 대상 상세 조건", "사용처와 자주 하는 실수", "마감 전 체크리스트"]}
+ ]
+}
