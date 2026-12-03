@@ -69,6 +69,18 @@
    "draft": true,
    "hash": "7c5dfc5f5cb2",
    "remote": "06b4568816b5"
+  },
+  "2026-12-04_benefit-alert-auto-apply": {
+   "title": "정부24 혜택알리미 자동 신청 12월 1일 시범운영, 대상 19개 혜택 (2026)",
+   "category": "생활행정",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@e58d75733ff607531b63ee35a5c496293ecd440a/blog_assets/2026-12-04_benefit-alert-auto-apply-7b88557c.jpg",
+   "at": "2026-12-04T00:00:00.000Z",
+   "id": "6636731938301875312",
+   "url": "https://e-dohan.blogspot.com/",
+   "status": "DRAFT",
+   "draft": true,
+   "hash": "a2a92d8dfeef",
+   "remote": "a1f4cb05c7a3"
   }
  },
  "failed": {}
