@@ -1,0 +1,19 @@
+{
+ "topicId": "benefit-alert-auto-apply",
+ "title": "정부24 혜택알리미 자동 신청 12월 1일 시범운영, 대상 19개 혜택 (2026)",
+ "category": "생활행정",
+ "createdAt": "2026-12-04",
+ "deadline": null,
+ "sources": [
+  "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791453",
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148976793",
+  "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156734082"
+ ],
+ "unverified": [
+  "19개 혜택 전체 목록·금액·신청기한 - 확인한 자료에 없음, 본문 제외",
+  "자동 신청 동의 화면의 세부 절차 - 미확인, 본문은 일반 4단계만 기재",
+  "중복 신청 처리 방식 - 공식 확인 못함, 지자체 확인 안내만 기재",
+  "2026.11.30 보도자료 본문은 첨부(hwpx/PDF)에 있어 직접 열람 못함, 같은 날 정책브리핑 정책뉴스 본문으로 사실 확인(행안부 mois.go.kr은 세션 네트워크 제한)"
+ ],
+ "selfCheck": "시작일·분야·19개·동의 방식은 행안부 발표를 실은 정책브리핑 기사와 보도자료 제목·날짜로 확인, 금액·기한은 본문에 쓰지 않음, 단정·과장 없음"
+}
