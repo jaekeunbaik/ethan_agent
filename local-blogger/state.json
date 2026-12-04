@@ -81,6 +81,18 @@
    "draft": true,
    "hash": "a2a92d8dfeef",
    "remote": "a1f4cb05c7a3"
+  },
+  "2026-12-05_min-wage-2027": {
+   "title": "2027년 최저임금 시급 10,700원, 월 환산 223만 6,300원 정리",
+   "category": "생활행정",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@b525c6ae4dcf89f3b5e51936d16a14cbd46cd80d/blog_assets/2026-12-05_min-wage-2027-ad16f118.jpg",
+   "at": "2026-12-05T00:00:00.000Z",
+   "id": "7885077547896477841",
+   "url": "https://e-dohan.blogspot.com/",
+   "status": "DRAFT",
+   "draft": true,
+   "hash": "ba6349ae861c",
+   "remote": "50bb6e1dd3b7"
   }
  },
  "failed": {}
