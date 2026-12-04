@@ -1,0 +1,15 @@
+{
+ "topic": "min-wage-2027",
+ "approved": false,
+ "sources": ["https://www.korea.kr/news/policyNewsView.do?newsId=148969730", "https://www.korea.kr/news/policyNewsView.do?newsId=148968169"],
+ "tags": ["#최저임금", "#2027최저임금", "#생활정보", "#급여"],
+ "thread_text": "2027년 최저임금은 시간급 10,700원으로 올해보다 3.7% 올랐어요. 월 환산액은 주 40시간 기준 2,236,300원이고, 2027년 1월 1일부터 모든 사업장에 적용됩니다. 내 급여가 기준에 맞는지 확인하는 순서를 블로그에 정리했어요. 자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "2027년 최저임금 시간급 10,700원, 3.7% 인상. 월 환산액 2,236,300원(주 40시간 기준), 2027년 1월 1일부터 적용. 내 급여 확인 순서는 블로그에서 확인하세요.\n#최저임금 #2027최저임금 #급여 #근로계약 #사업주 #생활정보 #EDOHAN",
+ "slides": [
+  {"slideNumber": 1, "type": "COVER", "title": "2027 최저임금\n시급 10,700원", "subtitle": "올해보다 3.7% 인상"},
+  {"slideNumber": 2, "type": "BODY", "title": "핵심 숫자", "contentLines": ["시간급 10,700원", "올해 10,320원에서 3.7%", "월 환산 2,236,300원", "주 40시간(209시간) 기준"]},
+  {"slideNumber": 3, "type": "BODY", "title": "언제부터 적용", "contentLines": ["2027년 1월 1일부터", "업종 구분 없이 동일", "모든 사업장에 적용"]},
+  {"slideNumber": 4, "type": "BODY", "title": "내 급여 확인법", "contentLines": ["계약서 소정근로시간 확인", "월 급여를 시간당으로 환산", "고용노동부 모의계산기 이용"]},
+  {"slideNumber": 5, "type": "CTA", "title": "블로그에서 더 보기", "subtitle": "e-dohan.blogspot.com", "contentLines": ["결정 과정과 근거", "자주 하는 실수", "확인 체크리스트"]}
+ ]
+}
