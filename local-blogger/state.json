@@ -93,6 +93,18 @@
    "draft": true,
    "hash": "ba6349ae861c",
    "remote": "50bb6e1dd3b7"
+  },
+  "2026-12-07_national-scholarship-2027": {
+   "title": "2027학년도 1학기 국가장학금 1차 신청, 1월 7일 18시 마감 정리",
+   "category": "정부지원금",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@900a9f766fd51129cdcbd1d76331a0963a6d8e0c/blog_assets/2026-12-07_national-scholarship-2027-6ea49925.jpg",
+   "at": "2026-12-07T00:00:00.000Z",
+   "id": "5345340815216200682",
+   "url": "https://e-dohan.blogspot.com/",
+   "status": "DRAFT",
+   "draft": true,
+   "hash": "893376cfc106",
+   "remote": "17b3403d010c"
   }
  },
  "failed": {}
