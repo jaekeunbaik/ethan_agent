@@ -1,0 +1,15 @@
+{
+ "topic": "national-scholarship-2027",
+ "approved": false,
+ "sources": ["https://www.korea.kr/multi/visualNewsView.do?newsId=148976349&pWise=sub&pWiseSub=R6", "https://www.korea.kr/multi/visualNewsView.do?newsId=148976437&pWise=sub&pWiseSub=R6"],
+ "tags": ["#국가장학금", "#장학금", "#신청마감", "#생활정보"],
+ "thread_text": "2027학년도 1학기 국가장학금 1차 신청은 2027년 1월 7일(목) 18시까지예요. 서류 제출과 가구원 동의는 1월 14일(목) 18시까지 따로 마쳐야 해요. 신청은 한국장학재단 누리집·앱에서 본인이 직접 해요. 자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "2027학년도 1학기 국가장학금 1차 신청, 1월 7일(목) 18시 마감. 서류 제출·가구원 동의는 1월 14일 18시까지. 한국장학재단 누리집·앱에서 신청해요.\n#국가장학금 #장학금 #신청마감 #대학생 #한국장학재단 #생활정보 #EDOHAN",
+ "slides": [
+  {"slideNumber": 1, "type": "COVER", "title": "국가장학금\n1차 신청 마감", "subtitle": "2027년 1월 7일(목) 18시까지"},
+  {"slideNumber": 2, "type": "BODY", "title": "신청 일정", "contentLines": ["신청 2027.1.7(목) 18시", "서류·가구원 동의", "2027.1.14(목) 18시까지", "마감 후 신청 불가"]},
+  {"slideNumber": 3, "type": "BODY", "title": "신청 방법", "contentLines": ["인증서 또는 간편인증 준비", "한국장학재단 누리집·앱", "학생 본인이 직접 신청", "2~3일 뒤 서류 확인"]},
+  {"slideNumber": 4, "type": "BODY", "title": "달라지는 점", "contentLines": ["2027년 1학기부터", "지원구간 10구간에서", "가~마 5구간으로 개편"]},
+  {"slideNumber": 5, "type": "CTA", "title": "블로그에서 더 보기", "subtitle": "e-dohan.blogspot.com", "contentLines": ["대상과 신청 방법", "자주 하는 실수", "확인 체크리스트"]}
+ ]
+}
