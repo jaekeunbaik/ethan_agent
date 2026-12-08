@@ -1,0 +1,66 @@
+{
+ "topic": "median-income-2027",
+ "approved": false,
+ "sources": [
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148968971",
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148968956",
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148976314"
+ ],
+ "tags": [
+  "#기준중위소득",
+  "#생계급여",
+  "#기초생활",
+  "#생활정보"
+ ],
+ "thread_text": "2027년 기준 중위소득은 4인 가구 월 692만 9,885원으로 6.7% 올랐어요. 생계급여 선정기준은 1인 87만 5,533원, 4인 221만 7,563원이에요. 의료·주거·교육급여 기준 금액도 함께 올랐어요. 자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "2027년 기준 중위소득 6.7% 인상. 생계급여 선정기준 1인 87만 5,533원, 4인 221만 7,563원. 급여별 기준 금액을 표로 정리했어요.\n#기준중위소득 #생계급여 #기초생활보장 #주거급여 #교육급여 #생활정보 #EDOHAN",
+ "slides": [
+  {
+   "slideNumber": 1,
+   "type": "COVER",
+   "title": "2027년\n기준 중위소득",
+   "subtitle": "4인 가구 692만 9,885원, 6.7% 인상"
+  },
+  {
+   "slideNumber": 2,
+   "type": "BODY",
+   "title": "생계급여 선정기준",
+   "contentLines": [
+    "기준 중위소득 32% 이하",
+    "1인 가구 87만 5,533원",
+    "4인 가구 221만 7,563원"
+   ]
+  },
+  {
+   "slideNumber": 3,
+   "type": "BODY",
+   "title": "다른 급여 기준(1인)",
+   "contentLines": [
+    "의료 40% 109만 4,417원",
+    "주거 48% 131만 3,300원",
+    "교육 50% 136만 8,021원"
+   ]
+  },
+  {
+   "slideNumber": 4,
+   "type": "BODY",
+   "title": "확인할 점",
+   "contentLines": [
+    "기준 금액은 대상 판단용",
+    "소득·재산 요건은 별도",
+    "복지로 모의계산은 참고용"
+   ]
+  },
+  {
+   "slideNumber": 5,
+   "type": "CTA",
+   "title": "블로그에서 더 보기",
+   "subtitle": "e-dohan.blogspot.com",
+   "contentLines": [
+    "2026년과 비교한 변화",
+    "산정 방식과 이후 계획",
+    "확인 순서와 체크리스트"
+   ]
+  }
+ ]
+}

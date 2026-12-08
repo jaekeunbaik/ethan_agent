@@ -1,0 +1,20 @@
+{
+ "topicId": "median-income-2027",
+ "title": "2027년 기준 중위소득 6.7% 인상, 생계급여 1인 87만 5,533원 정리",
+ "category": "연금·복지",
+ "createdAt": "2026-12-09",
+ "deadline": null,
+ "sources": [
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148968971",
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148968956",
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148976314",
+  "https://www.korea.kr/news/reporterView.do?newsId=148969545"
+ ],
+ "unverified": [
+  "2~3인·5인 이상 가구별 기준 중위소득 금액",
+  "기준 중위소득 시행일(원문에 명시 없음)",
+  "주민센터·복지로 신청 경로(복지부 원문 미확인)",
+  "복지부 보도자료 원문(mohw.go.kr 접속 불가, 정책브리핑 기사로 대체)"
+ ],
+ "selfCheck": "표의 금액은 정책브리핑 2건에서 일치 확인, 시행일·타 가구원수는 제외, 단정 표현 없음, 개인 상황별 확인 안내 포함. 복지부 원문 미확인이라 정책브리핑 기사 기준으로 작성."
+}
