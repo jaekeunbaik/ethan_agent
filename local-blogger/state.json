@@ -117,6 +117,18 @@
    "draft": true,
    "hash": "118e758d33b1",
    "remote": "f1f72f7d9caa"
+  },
+  "2026-12-11_first-pension-premium": {
+   "title": "청년 첫 국민연금 보험료 4만 1천 원 지원, 2009년생 사전신청 정리",
+   "category": "연금·복지",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@56395077a2f77ad86ef8d40b171b9a365d59eebf/blog_assets/2026-12-11_first-pension-premium-b94a00e7.jpg",
+   "at": "2026-12-11T00:00:00.000Z",
+   "id": "6697226553131163850",
+   "url": "https://e-dohan.blogspot.com/2026/12/first-pension-premium.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "c62f697d0a15",
+   "remote": "2fee3b847ba8"
   }
  },
  "failed": {}
