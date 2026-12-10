@@ -1,0 +1,15 @@
+{
+ "topic": "first-pension-premium",
+ "approved": false,
+ "sources": ["https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000001092"],
+ "tags": ["#국민연금", "#첫보험료", "#2009년생", "#생활정보"],
+ "thread_text": "2027년 1월 1일부터 18세 청년의 첫 국민연금 보험료 1개월분을 국가가 지원해요. 금액은 4만 1천 원이고, 2009년생은 10월 1일부터 사전신청 중이에요. 본인이나 부모가 온라인으로 신청할 수 있어요. 자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "청년 생애 첫 연금보험료 지원. 2027년 1월 1일 시행, 첫 1개월분 4만 1천 원을 국비로 지원. 2009년생 사전신청은 국민연금공단 홈페이지와 앱에서.\n#국민연금 #첫보험료 #2009년생 #청년지원 #연금보험료 #생활정보 #EDOHAN",
+ "slides": [
+  {"slideNumber": 1, "type": "COVER", "title": "청년 첫\n연금보험료 지원", "subtitle": "2027년 1월 1일 시행, 4만 1천 원"},
+  {"slideNumber": 2, "type": "BODY", "title": "누가 대상인가요", "contentLines": ["2027년 이후 18세가 되는 청년", "첫 대상은 2009년생", "사전신청은 2009년생 대상"]},
+  {"slideNumber": 3, "type": "BODY", "title": "얼마를 지원하나요", "contentLines": ["첫 1개월분 보험료 전액", "국비로 지원", "금액은 4만 1천 원"]},
+  {"slideNumber": 4, "type": "BODY", "title": "신청은 이렇게", "contentLines": ["본인 또는 부모가 신청", "공단 홈페이지·앱에서 온라인", "가족관계는 전산으로 확인", "문의는 국민연금공단 1355"]},
+  {"slideNumber": 5, "type": "CTA", "title": "블로그에서 더 보기", "subtitle": "e-dohan.blogspot.com", "contentLines": ["핵심 내용 한눈에 보기 표", "신청 방법 단계별 정리", "신청 전 체크리스트"]}
+ ]
+}
