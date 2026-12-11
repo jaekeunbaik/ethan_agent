@@ -64,11 +64,12 @@
    "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@f35d36fb8bdac9c033f18e6131da5848216391ed/blog_assets/2026-12-03_small-biz-voucher-7e05e33f.jpg",
    "at": "2026-12-03T00:00:00.000Z",
    "id": "7993219360942106650",
-   "url": "https://e-dohan.blogspot.com/",
-   "status": "DRAFT",
-   "draft": true,
+   "url": "https://e-dohan.blogspot.com/2026/12/small-biz-voucher.html",
+   "status": "LIVE",
+   "draft": false,
    "hash": "7c5dfc5f5cb2",
-   "remote": "06b4568816b5"
+   "remote": "06b4568816b5",
+   "manual": true
   },
   "2026-12-04_benefit-alert-auto-apply": {
    "title": "정부24 혜택알리미 자동 신청 12월 1일 시범운영, 대상 19개 혜택 (2026)",
@@ -76,11 +77,12 @@
    "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@e58d75733ff607531b63ee35a5c496293ecd440a/blog_assets/2026-12-04_benefit-alert-auto-apply-7b88557c.jpg",
    "at": "2026-12-04T00:00:00.000Z",
    "id": "6636731938301875312",
-   "url": "https://e-dohan.blogspot.com/",
-   "status": "DRAFT",
-   "draft": true,
+   "url": "https://e-dohan.blogspot.com/2026/12/benefit-alert-auto-apply.html",
+   "status": "LIVE",
+   "draft": false,
    "hash": "a2a92d8dfeef",
-   "remote": "a1f4cb05c7a3"
+   "remote": "a1f4cb05c7a3",
+   "manual": true
   },
   "2026-12-05_min-wage-2027": {
    "title": "2027년 최저임금 시급 10,700원, 월 환산 223만 6,300원 정리",
@@ -88,11 +90,12 @@
    "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@b525c6ae4dcf89f3b5e51936d16a14cbd46cd80d/blog_assets/2026-12-05_min-wage-2027-ad16f118.jpg",
    "at": "2026-12-05T00:00:00.000Z",
    "id": "7885077547896477841",
-   "url": "https://e-dohan.blogspot.com/",
-   "status": "DRAFT",
-   "draft": true,
+   "url": "https://e-dohan.blogspot.com/2026/12/min-wage-2027.html",
+   "status": "LIVE",
+   "draft": false,
    "hash": "ba6349ae861c",
-   "remote": "50bb6e1dd3b7"
+   "remote": "50bb6e1dd3b7",
+   "manual": true
   },
   "2026-12-07_national-scholarship-2027": {
    "title": "2027학년도 1학기 국가장학금 1차 신청, 1월 7일 18시 마감 정리",
@@ -100,11 +103,12 @@
    "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@900a9f766fd51129cdcbd1d76331a0963a6d8e0c/blog_assets/2026-12-07_national-scholarship-2027-6ea49925.jpg",
    "at": "2026-12-07T00:00:00.000Z",
    "id": "5345340815216200682",
-   "url": "https://e-dohan.blogspot.com/",
-   "status": "DRAFT",
-   "draft": true,
+   "url": "https://e-dohan.blogspot.com/2026/12/national-scholarship-2027.html",
+   "status": "LIVE",
+   "draft": false,
    "hash": "893376cfc106",
-   "remote": "17b3403d010c"
+   "remote": "17b3403d010c",
+   "manual": true
   },
   "2026-12-09_median-income-2027": {
    "title": "2027년 기준 중위소득 6.7% 인상, 생계급여 1인 87만 5,533원 정리",
@@ -112,11 +116,12 @@
    "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@efcd3380e6cc97257ad061f1d01192dbb3b5949e/blog_assets/2026-12-09_median-income-2027-8c1a8ffb.jpg",
    "at": "2026-12-09T00:00:00.000Z",
    "id": "3873330491961248946",
-   "url": "https://e-dohan.blogspot.com/",
-   "status": "DRAFT",
-   "draft": true,
+   "url": "https://e-dohan.blogspot.com/2026/12/median-income-2027.html",
+   "status": "LIVE",
+   "draft": false,
    "hash": "118e758d33b1",
-   "remote": "f1f72f7d9caa"
+   "remote": "f1f72f7d9caa",
+   "manual": true
   },
   "2026-12-11_first-pension-premium": {
    "title": "청년 첫 국민연금 보험료 4만 1천 원 지원, 2009년생 사전신청 정리",
