@@ -134,6 +134,18 @@
    "draft": false,
    "hash": "c62f697d0a15",
    "remote": "2fee3b847ba8"
+  },
+  "2026-12-12_digital-onnuri-discount": {
+   "title": "디지털 온누리상품권 10% 특별 할인 12월 31일까지, 한도·유의점 (2026)",
+   "category": "정부지원금",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@33b60f0b9071c67f20d909ddf3d27ca1fe0c80d4/blog_assets/2026-12-12_digital-onnuri-discount-3ef0ab57.jpg",
+   "at": "2026-12-12T00:00:00.000Z",
+   "id": "8821883389476307326",
+   "url": "https://e-dohan.blogspot.com/",
+   "status": "DRAFT",
+   "draft": true,
+   "hash": "126f0a75739e",
+   "remote": "5661b7a63eef"
   }
  },
  "failed": {}
