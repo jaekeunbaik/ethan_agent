@@ -1,0 +1,16 @@
+{
+ "topicId": "digital-onnuri-discount",
+ "title": "디지털 온누리상품권 10% 특별 할인 12월 31일까지, 한도·유의점 (2026)",
+ "category": "정부지원금",
+ "createdAt": "2026-12-12",
+ "deadline": "2026-12-31",
+ "sources": [
+  "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792846",
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148977582"
+ ],
+ "unverified": [
+  "특별 할인 예산 총액과 소진 예상 시점(보도자료에 없음)",
+  "앱 내 구매 화면 메뉴 이름(앱 버전에 따라 다를 수 있어 본문에서 제외)"
+ ],
+ "selfCheck": "모든 날짜·금액·한도를 중기부 보도자료 PDF 원문(2026.12.09)에서 직접 확인, 정책브리핑 정책뉴스와 일치. 기업구매 제외·보유한도·자동충전·추가환급 없음 모두 원문 Q&A 근거. 전망·과장 표현 없음."
+}

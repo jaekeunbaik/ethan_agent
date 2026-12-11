@@ -1,0 +1,15 @@
+{
+ "topic": "digital-onnuri-discount",
+ "approved": false,
+ "sources": ["https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792846", "https://www.korea.kr/news/policyNewsView.do?newsId=148977582"],
+ "tags": ["#온누리상품권", "#특별할인", "#12월마감", "#생활정보"],
+ "thread_text": "디지털 온누리상품권 10% 특별 할인이 12월 31일 23시 30분까지 진행돼요. 특별 할인 한도는 1인당 100만 원이고, 12월 일반 할인(7%) 한도와 별도예요. 두 한도를 모두 쓰면 200만 원어치를 183만 원에 살 수 있어요. 예산이 소진되면 조기 종료될 수 있어요.\n자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "디지털 온누리상품권 10% 특별 할인, 12월 31일 23시 30분까지. 1인당 100만 원 한도, 일반 할인과 별도. 예산 소진 시 조기 종료될 수 있어요.\n#온누리상품권 #디지털온누리 #특별할인 #12월마감 #전통시장 #알뜰소비 #생활정보 #EDOHAN",
+ "slides": [
+  {"slideNumber": 1, "type": "COVER", "title": "디지털 온누리\n10% 특별 할인", "subtitle": "12월 31일 23시 30분까지"},
+  {"slideNumber": 2, "type": "BODY", "title": "얼마나 할인되나요", "contentLines": ["특별 할인 10%, 한도 100만 원", "일반 할인 7%, 한도 100만 원", "두 한도 모두 쓰면 200만 원어치", "183만 원에 구매, 최대 17만 원"]},
+  {"slideNumber": 3, "type": "BODY", "title": "신청이 필요한가요", "contentLines": ["별도 신청 없음", "앱에서 구매하면 자동 적용", "특별 할인 한도가 먼저 적용", "기업 구매는 적용 제외"]},
+  {"slideNumber": 4, "type": "BODY", "title": "구매 전 꼭 확인", "contentLines": ["최대 보유 한도 200만 원", "자동충전 금액이 크면 충전 불가", "예산 소진 시 조기 종료 가능", "결제 때 추가 환급은 없음"]},
+  {"slideNumber": 5, "type": "CTA", "title": "블로그에서 더 보기", "subtitle": "e-dohan.blogspot.com", "contentLines": ["한도별 부담액 표", "구매 순서와 적용 방식", "자주 하는 실수 체크"]}
+ ]
+}
