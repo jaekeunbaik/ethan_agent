@@ -146,6 +146,39 @@
    "draft": true,
    "hash": "126f0a75739e",
    "remote": "5661b7a63eef"
+  },
+  "2026-12-12_donation-deduction": {
+   "title": "기부금 세액공제율 15%·30%, 연말정산 전에 확인할 것 (2026)",
+   "category": "연말정산·세금",
+   "at": "2026-12-12T11:07:00.000Z",
+   "id": "9188723843983260462",
+   "url": "https://e-dohan.blogspot.com/2026/12/donation-deduction_01263830011.html",
+   "status": "LIVE",
+   "draft": false,
+   "hash": "cf30b2f2b5e7",
+   "remote": "8f1940c88653"
+  },
+  "2026-12-12_g2b-first-bid": {
+   "title": "나라장터 입찰 처음이라면, 입찰참가자격등록·인증서 준비 체크리스트",
+   "category": "사업자·입찰",
+   "at": "2026-12-12T12:07:00.000Z",
+   "id": "8606025321794284891",
+   "url": "https://e-dohan.blogspot.com/2026/12/g2b-first-bid.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "7038791a5cf8",
+   "remote": "563b0e4ff5af"
+  },
+  "2026-12-12_gov-benefit-lookup": {
+   "title": "보조금24 맞춤 혜택 조회, 정부24 로그인 전에 알아둘 것",
+   "category": "정부지원금",
+   "at": "2026-12-12T14:07:00.000Z",
+   "id": "6082010071840573506",
+   "url": "https://e-dohan.blogspot.com/2026/12/gov-benefit-lookup.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "7c117bf35373",
+   "remote": "5fae0ef3d6e4"
   }
  },
  "failed": {}
