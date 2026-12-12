@@ -1,0 +1,20 @@
+{
+ "topicId": "donation-deduction",
+ "title": "기부금 세액공제율 15%·30%, 연말정산 전에 확인할 것 (2026)",
+ "category": "연말정산·세금",
+ "createdAt": "2026-12-12",
+ "deadline": null,
+ "publishAt": "2026-12-12T11:07:00.000Z",
+ "sources": [
+  "https://call.nts.go.kr/call/qna/selectQnaInfo.do?mi=1318&ctgId=CTG11911",
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239040"
+ ],
+ "unverified": [
+  "소득세법 조문(law.go.kr) 본문은 읽지 못해 법령 근거 미확인",
+  "연말정산 간소화에서 조회되는 기부금 범위, 기부금영수증 발급 요건",
+  "기부금 종류별 공제 한도(소득금액 대비 %)와 2026년 귀속 한시 특례 적용 여부",
+  "12월 31일 입금 마감 시각, 금융회사별 처리 시각",
+  "국세청 기부금 세액공제 안내(cntntsId=239040) 본문은 직접 읽지 못해 사실 근거로 쓰지 않음(출처 링크만)"
+ ],
+ "selfCheck": "공제율·정치자금 방식·이월·본인 명의 한정은 국세청 Q&A 원문(전체 읽음)에서 확인. 계산 예시는 단순 곱셈이며 한도·산출세액 차이 고지. 확인 못 한 항목은 본문에서 제외하고 확인 방법만 안내."
+}

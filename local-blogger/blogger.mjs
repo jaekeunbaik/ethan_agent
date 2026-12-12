@@ -161,12 +161,12 @@ function lint(post, strict = false) {
   if (!post.title || post.title.length < 10) e.push('제목 없음/너무 짧음');
   if (text.length < 1000) e.push(`본문 ${text.length}자(1,000자 미만)`);
   // 공식 출처는 첫 화면이 아닌 실제 공지·안내 페이지(경로가 있는 URL)여야 한다
-  if (!/href="https:\/\/[^"\/]*(\.go\.kr|\.or\.kr|korea\.kr|krx\.co\.kr)\/[^"#?\s]+/.test(post.content)) e.push('공식 출처 링크 없음(첫 화면 URL만 있음)');
+  if (!/href="https:\/\/[^"\/]*(\.go\.kr|\.gov\.kr|\.or\.kr|korea\.kr|krx\.co\.kr)\/[^"#?\s]+/.test(post.content)) e.push('공식 출처 링크 없음(첫 화면 URL만 있음)');
   const first = ((post.body ?? post.content).match(/^\s*<p>([\s\S]*?)<\/p>/) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
   if (first.length < 60 || first.length > 180 || /요약\s*:/.test(first)) e.push(`첫 문장 규칙 위반(${first.length}자)`);
   if (!/<p>\s*기준:/.test(post.content)) e.push('"기준:" 출처 줄 없음');
   // 새 글: 정책브리핑(korea.kr) 요약만으로는 부족, 담당 기관 1차 출처가 하나는 있어야 한다
-  if (strict && !/href="https:\/\/(?!www\.korea\.kr)[^"\/]*(\.go\.kr|\.or\.kr|krx\.co\.kr)\/[^"#?\s]+/.test(post.content)) e.push('담당 기관 1차 출처 없음(정책브리핑만 있음)');
+  if (strict && !/href="https:\/\/(?!www\.korea\.kr)[^"\/]*(\.go\.kr|\.gov\.kr|\.or\.kr|krx\.co\.kr)\/[^"#?\s]+/.test(post.content)) e.push('담당 기관 1차 출처 없음(정책브리핑만 있음)');
   if (!(post.meta.sources || []).length) e.push('meta.sources 비어 있음');
   if (/<(script|style|iframe|h1)\b/i.test(post.content)) e.push('금지 태그(script/style/iframe/h1)');
   const ex = exaggerations(text);
@@ -188,7 +188,8 @@ const postHash = (title, content, labels) => sha(title + '\n' + content + '\n' +
 
 // 공개 시각: 그 KST 날짜의 09:00(=00:00 UTC), 이미 지났으면 지금+15분. 이미 같은 시각에 잡힌 글이 있으면 30분씩 뒤로
 const kstDate = (t) => new Date(t + 9 * 3600000).toISOString().slice(0, 10);
-function publishAt(now, taken = []) {
+function publishAt(now, taken = [], fixed) {
+  if (fixed && !Number.isNaN(Date.parse(fixed))) return new Date(fixed); // meta.publishAt: 글마다 공개 시각을 직접 지정
   let t = Math.max(Date.parse(`${kstDate(now)}T00:00:00Z`), now + 15 * 60000);
   while (taken.includes(new Date(t).toISOString())) t += 30 * 60000;
   return new Date(t);
@@ -208,6 +209,7 @@ function selfcheck() {
   ok(at('2026-11-29T15:30:00Z') === '2026-11-30T00:00:00.000Z', '00:30 KST → 그날 09:00');
   ok(at('2026-11-29T21:10:00Z', ['2026-11-30T00:00:00.000Z']) === '2026-11-30T00:30:00.000Z', '같은 시각이 잡혀 있으면 30분 뒤');
   ok(kstDate(Date.parse('2026-11-29T15:00:00Z')) === '2026-11-30', 'KST 자정 경계');
+  ok(publishAt(Date.parse('2026-12-12T11:00:00Z'), [], '2026-12-12T14:00:00.000Z').toISOString() === '2026-12-12T14:00:00.000Z' && at('2026-11-29T21:10:00Z') === '2026-11-30T00:00:00.000Z', 'meta.publishAt 지정 시각, 없으면 기본 규칙');
   ok(cleanHtml('<h2>제목 A</h2>\n<p>본문</p><!-- x -->', '제목 A') === '<p>본문</p>', '제목 h2·주석 제거');
   ok(cleanHtml('<h2>요약</h2><p>a</p><h2>방법</h2>', '제목') === '<h2>요약</h2><p>a</p><h2>방법</h2>', '소제목 h2는 유지');
   ok(cleanHtml('<ul><li>□ 서류</li></ul>', 't') === '<ul><li>서류</li></ul>', '체크박스 기호 제거');
@@ -268,7 +270,7 @@ if (arg('covers-needed')) {
         const clash = !!dup && Object.values(st.posts).some((d) => d.id === dup.id);
         if (clash) { dup = undefined; problems.push('같은 제목의 글이 이미 있음'); }
         const hold = problems.length > 0 || stale;
-        const at = publishAt(now, Object.values(st.posts).filter((d) => !d.draft).map((d) => d.at));
+        const at = publishAt(now, Object.values(st.posts).filter((d) => !d.draft).map((d) => d.at), post.meta.publishAt);
         const p = dup || await api('POST', `${posts}/${hold ? '?isDraft=true' : ''}`, { title: tmpTitle, content, labels: post.labels, images: post.images, ...(hold ? {} : { published: at.toISOString() }) });
         // 제목 변경 전에 먼저 기록: 여기서 죽어도 다음 실행이 중복 생성하지 않고 갱신 단계(hash 불일치)에서 제목을 고친다
         st.posts[slug] = { title: post.title, category: post.meta.category, cover: post.cover, at: at.toISOString(), id: p.id, url: p.url, status: p.status, draft: hold, clash: clash || undefined, hash: postHash(tmpTitle, content, post.labels), remote: p.content ? sha(p.content) : undefined };
