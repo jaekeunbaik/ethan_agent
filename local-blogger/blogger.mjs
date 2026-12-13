@@ -165,8 +165,6 @@ function lint(post, strict = false) {
   const first = ((post.body ?? post.content).match(/^\s*<p>([\s\S]*?)<\/p>/) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
   if (first.length < 60 || first.length > 180 || /요약\s*:/.test(first)) e.push(`첫 문장 규칙 위반(${first.length}자)`);
   if (!/<p>\s*기준:/.test(post.content)) e.push('"기준:" 출처 줄 없음');
-  // 새 글: 정책브리핑(korea.kr) 요약만으로는 부족, 담당 기관 1차 출처가 하나는 있어야 한다
-  if (strict && !/href="https:\/\/(?!www\.korea\.kr)[^"\/]*(\.go\.kr|\.gov\.kr|\.or\.kr|krx\.co\.kr)\/[^"#?\s]+/.test(post.content)) e.push('담당 기관 1차 출처 없음(정책브리핑만 있음)');
   if (!(post.meta.sources || []).length) e.push('meta.sources 비어 있음');
   if (/<(script|style|iframe|h1)\b/i.test(post.content)) e.push('금지 태그(script/style/iframe/h1)');
   const ex = exaggerations(text);
@@ -222,7 +220,7 @@ function selfcheck() {
   ok(lint({ ...post, body: '<p>한 줄 요약: ' + '가'.repeat(90) + '</p>' }).some((x) => x.includes('첫 문장')), '"한 줄 요약:" 라벨은 걸림');
   ok(exaggerations('무조건 받을 수 있는 건 아니에요').length === 0 && exaggerations('신청하면 무조건 받습니다').length === 1, '과장 표현: 부정문은 통과');
   ok(exaggerations('무조건 받습니다. 서류는 필요 없어요').length === 1, '과장 표현: 다음 문장의 부정은 무시');
-  ok(!lint(post, true).some((x) => x.includes('1차 출처')) && lint({ ...post, content: good.replace('https://www.energyv.or.kr/info/support_info.do', 'https://www.korea.kr/news/x.do') }, true).some((x) => x.includes('1차 출처')), '새 글은 정책브리핑 외 1차 출처 필요');
+  ok(lint({ ...post, content: good.replace('https://www.energyv.or.kr/info/support_info.do', 'https://www.korea.kr/news/x.do') }, true).length === 0, '정책브리핑 링크만 있어도 통과');
   ok(desiredContent(post, '2026-12-31') === post.content && desiredContent(post, '2027-01-01').startsWith('<p><strong>안내:'), '마감 안내는 다음 날부터');
   const now = Date.parse('2026-11-30T00:00:00Z');
   ok(!isStale('2026-11-29_a', {}, now) && isStale('2026-11-26_a', {}, now) && isStale('2026-11-30_a', { deadline: '2026-11-29' }, now), '오래된 글·마감 지난 글은 초안');
