@@ -68,8 +68,7 @@
    "status": "LIVE",
    "draft": false,
    "hash": "7c5dfc5f5cb2",
-   "remote": "06b4568816b5",
-   "manual": true
+   "remote": "06b4568816b5"
   },
   "2026-12-04_benefit-alert-auto-apply": {
    "title": "정부24 혜택알리미 자동 신청 12월 1일 시범운영, 대상 19개 혜택 (2026)",
@@ -81,8 +80,7 @@
    "status": "LIVE",
    "draft": false,
    "hash": "a2a92d8dfeef",
-   "remote": "a1f4cb05c7a3",
-   "manual": true
+   "remote": "a1f4cb05c7a3"
   },
   "2026-12-05_min-wage-2027": {
    "title": "2027년 최저임금 시급 10,700원, 월 환산 223만 6,300원 정리",
@@ -94,8 +92,7 @@
    "status": "LIVE",
    "draft": false,
    "hash": "ba6349ae861c",
-   "remote": "50bb6e1dd3b7",
-   "manual": true
+   "remote": "50bb6e1dd3b7"
   },
   "2026-12-07_national-scholarship-2027": {
    "title": "2027학년도 1학기 국가장학금 1차 신청, 1월 7일 18시 마감 정리",
@@ -107,8 +104,7 @@
    "status": "LIVE",
    "draft": false,
    "hash": "893376cfc106",
-   "remote": "17b3403d010c",
-   "manual": true
+   "remote": "17b3403d010c"
   },
   "2026-12-09_median-income-2027": {
    "title": "2027년 기준 중위소득 6.7% 인상, 생계급여 1인 87만 5,533원 정리",
@@ -120,8 +116,7 @@
    "status": "LIVE",
    "draft": false,
    "hash": "118e758d33b1",
-   "remote": "f1f72f7d9caa",
-   "manual": true
+   "remote": "f1f72f7d9caa"
   },
   "2026-12-11_first-pension-premium": {
    "title": "청년 첫 국민연금 보험료 4만 1천 원 지원, 2009년생 사전신청 정리",
