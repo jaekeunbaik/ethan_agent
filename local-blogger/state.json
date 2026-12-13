@@ -150,8 +150,9 @@
    "url": "https://e-dohan.blogspot.com/2026/12/donation-deduction_01263830011.html",
    "status": "LIVE",
    "draft": false,
-   "hash": "cf30b2f2b5e7",
-   "remote": "8f1940c88653"
+   "hash": "b7250ece5bc7",
+   "remote": "c28a3ccb33e3",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@b002a870a6ed71dab36737b9ba63c5be29c8f75e/blog_assets/2026-12-12_donation-deduction-e8341503.jpg"
   },
   "2026-12-12_g2b-first-bid": {
    "title": "나라장터 입찰 처음이라면, 입찰참가자격등록·인증서 준비 체크리스트",
@@ -159,10 +160,11 @@
    "at": "2026-12-12T12:07:00.000Z",
    "id": "8606025321794284891",
    "url": "https://e-dohan.blogspot.com/2026/12/g2b-first-bid.html",
-   "status": "SCHEDULED",
+   "status": "LIVE",
    "draft": false,
-   "hash": "7038791a5cf8",
-   "remote": "563b0e4ff5af"
+   "hash": "53f3fa3cff68",
+   "remote": "1dd8885e7090",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@b002a870a6ed71dab36737b9ba63c5be29c8f75e/blog_assets/2026-12-12_g2b-first-bid-206c05cc.jpg"
   },
   "2026-12-12_gov-benefit-lookup": {
    "title": "보조금24 맞춤 혜택 조회, 정부24 로그인 전에 알아둘 것",
@@ -170,10 +172,11 @@
    "at": "2026-12-12T14:07:00.000Z",
    "id": "6082010071840573506",
    "url": "https://e-dohan.blogspot.com/2026/12/gov-benefit-lookup.html",
-   "status": "SCHEDULED",
+   "status": "LIVE",
    "draft": false,
-   "hash": "7c117bf35373",
-   "remote": "5fae0ef3d6e4"
+   "hash": "048559502a1f",
+   "remote": "15801b1b70a5",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@b002a870a6ed71dab36737b9ba63c5be29c8f75e/blog_assets/2026-12-12_gov-benefit-lookup-c1582214.jpg"
   }
  },
  "failed": {}
