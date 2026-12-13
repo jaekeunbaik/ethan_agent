@@ -116,7 +116,9 @@ function coverFile(slug) {
   try {
     const c = JSON.parse(fs.readFileSync(path.join(REPO, 'sns_queue', slug, 'card.json'), 'utf8'));
     if (!c.slides?.length) return '';
-    return `${slug}-${crypto.createHash('sha1').update(JSON.stringify([c.slides[0], c.tags || []])).digest('hex').slice(0, 8)}.jpg`;
+    let category = ''; try { category = JSON.parse(fs.readFileSync(path.join(REPO, 'blog_queue', slug, 'meta.json'), 'utf8')).category || ''; } catch { /* 없으면 빈 값 */ }
+    // 'v2' = src/blog_cover.ts COVER_VERSION (디자인을 바꾸면 같이 올림). render_blog_cover.ts 와 같은 계산
+    return `${slug}-${crypto.createHash('sha1').update(JSON.stringify([c.slides[0], c.tags || [], 'v2', category, c.hero || ''])).digest('hex').slice(0, 8)}.jpg`;
   } catch { return ''; }
 }
 // 고정할 커밋은 GitHub(origin/master)에 실제로 있는 것만: 이미지 push가 실패했으면 이번엔 이미지 없이 (다음 실행에 다시)
