@@ -10,9 +10,11 @@ const readJson = (p: string) => { try { return JSON.parse(fs.readFileSync(p, 'ut
 
 fs.mkdirSync(OUT, { recursive: true });
 for (const slug of fs.readdirSync(B).sort()) {
-    const card = readJson(`${S}/${slug}/card.json`);
+    const meta = readJson(`${B}/${slug}/meta.json`);
+    // 카드뉴스가 없는 글은 meta.json 의 cover {title, subtitle, hero?} 로 (local-blogger/blogger.mjs coverFile 과 같은 모양)
+    const card = readJson(`${S}/${slug}/card.json`) || (meta?.cover?.title ? { slides: [{ title: meta.cover.title, subtitle: meta.cover.subtitle }], tags: [], hero: meta.cover.hero } : undefined);
     if (!card?.slides?.length) continue;
-    const category = readJson(`${B}/${slug}/meta.json`)?.category || '';
+    const category = meta?.category || '';
     // 파일명 해시는 local-blogger/blogger.mjs coverFile 과 같은 계산: 카드·카테고리·디자인 버전이 바뀌면 다시 렌더
     const h = crypto.createHash('sha1').update(JSON.stringify([card.slides[0], card.tags || [], COVER_VERSION, category, card.hero || ''])).digest('hex').slice(0, 8);
     const out = `${OUT}/${slug}-${h}.jpg`;

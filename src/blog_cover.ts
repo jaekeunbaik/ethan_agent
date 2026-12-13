@@ -29,7 +29,9 @@ export function heroOf(card: { hero?: string; slides: Cover[] }): { hero: string
     const pct = (t: string) => t.match(/\d+(?:\.\d+)?\s?%/)?.[0];
     // 제목에 "마감"이 있으면 날짜가 핵심, 아니면 금액 > % > 날짜. 제목을 먼저, 없으면 부제
     const find = (t: string) => /마감/.test(title) ? date(t) || money(t) || pct(t) : money(t) || pct(t) || date(t);
-    const pick = (card.hero || '').trim() || find(title) || find(subtitle);
+    // 카드에 hero 를 직접 적었으면 그대로 쓴다 (단위 분리 없음)
+    if ((card.hero || '').trim()) return { hero: card.hero!.trim(), unit: '', topic: title.replace(/\n/g, ' ') };
+    const pick = find(title) || find(subtitle);
     if (!pick) { // 숫자가 없으면 제목 끝 줄을 큰 글씨로
         const lines = title.split('\n').map((x) => x.trim()).filter(Boolean);
         return { hero: lines.pop() || title, unit: '', topic: lines.join(' ') };

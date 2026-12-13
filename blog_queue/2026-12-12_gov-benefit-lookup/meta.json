@@ -2,6 +2,7 @@
  "topicId": "gov-benefit-lookup",
  "title": "보조금24 맞춤 혜택 조회, 정부24 로그인 전에 알아둘 것",
  "category": "정부지원금",
+ "cover": {"title": "보조금24\n맞춤 혜택 조회", "subtitle": "정부24 로그인·이용 동의 후 확인"},
  "createdAt": "2026-12-12",
  "deadline": null,
  "publishAt": "2026-12-12T14:07:00.000Z",

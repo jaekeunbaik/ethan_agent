@@ -114,9 +114,12 @@ function cleanHtml(html, title) {
 // 파일명에 표지 내용 해시를 넣어 카드가 바뀌면 새 파일·새 주소가 된다 (render_blog_cover.ts 와 같은 계산)
 function coverFile(slug) {
   try {
-    const c = JSON.parse(fs.readFileSync(path.join(REPO, 'sns_queue', slug, 'card.json'), 'utf8'));
-    if (!c.slides?.length) return '';
-    let category = ''; try { category = JSON.parse(fs.readFileSync(path.join(REPO, 'blog_queue', slug, 'meta.json'), 'utf8')).category || ''; } catch { /* 없으면 빈 값 */ }
+    let meta = {}; try { meta = JSON.parse(fs.readFileSync(path.join(REPO, 'blog_queue', slug, 'meta.json'), 'utf8')); } catch { /* 없으면 빈 값 */ }
+    let c; try { c = JSON.parse(fs.readFileSync(path.join(REPO, 'sns_queue', slug, 'card.json'), 'utf8')); } catch { /* 카드뉴스 없음 → meta.cover */ }
+    // 카드뉴스가 없는 글은 meta.json 의 cover {title, subtitle, hero?} 로 (src/render_blog_cover.ts 와 같은 모양)
+    c ||= meta.cover?.title ? { slides: [{ title: meta.cover.title, subtitle: meta.cover.subtitle }], tags: [], hero: meta.cover.hero } : undefined;
+    if (!c?.slides?.length) return '';
+    const category = meta.category || '';
     // 'v3' = src/blog_cover.ts COVER_VERSION (디자인을 바꾸면 같이 올림). render_blog_cover.ts 와 같은 계산
     return `${slug}-${crypto.createHash('sha1').update(JSON.stringify([c.slides[0], c.tags || [], 'v3', category, c.hero || ''])).digest('hex').slice(0, 8)}.jpg`;
   } catch { return ''; }
