@@ -14,7 +14,7 @@ if (fs.existsSync('/usr/share/fonts/truetype/nanum')) {
 }
 const FONT = '"NanumGothic", "Noto Sans CJK KR", "Malgun Gothic", sans-serif';
 const W = 1080, PAD = 72;
-export const COVER_VERSION = 'v2'; // 디자인을 바꾸면 올려서 표지를 다시 렌더 (blogger.mjs coverFile 과 같은 값)
+export const COVER_VERSION = 'v3'; // 디자인을 바꾸면 올려서 표지를 다시 렌더 (blogger.mjs coverFile 과 같은 값)
 
 const PALETTE: Record<string, [string, string]> = {
     '정부지원금': ['#ff7a45', '#d9421f'], '연말정산·세금': ['#2f80ed', '#1d4fb8'], '연금·복지': ['#6d4cff', '#3b2bb3'],
@@ -24,7 +24,7 @@ export interface Cover { title: string; subtitle?: string }
 
 export function heroOf(card: { hero?: string; slides: Cover[] }): { hero: string; unit: string; topic: string } {
     const { title, subtitle = '' } = card.slides[0];
-    const money = (t: string) => t.match(/\d[\d,]*만(?:\s?\d[\d,]*)?\s?원|\d[\d,]*천?\s?원/)?.[0];
+    const money = (t: string) => t.match(/\d[\d,]*만(?:\s?\d[\d,]*천?)?\s?원|\d[\d,]*천?\s?원/)?.[0];
     const date = (t: string) => t.match(/\d+월\s?\d+일|\d+\/\d+/)?.[0];
     const pct = (t: string) => t.match(/\d+(?:\.\d+)?\s?%/)?.[0];
     // 제목에 "마감"이 있으면 날짜가 핵심, 아니면 금액 > % > 날짜. 제목을 먼저, 없으면 부제
@@ -35,8 +35,9 @@ export function heroOf(card: { hero?: string; slides: Cover[] }): { hero: string
         return { hero: lines.pop() || title, unit: '', topic: lines.join(' ') };
     }
     const m = pick.match(/^(.*?)(원|%)?$/)!;
-    const hero = (m[1] || pick).trim(), unit = m[2] || '';
-    return { hero, unit, topic: title.replace(/\n/g, ' ').replace(pick, '').replace(/\s+/g, ' ').trim() || title.replace(/\n/g, ' ') };
+    const till = title.includes(pick + '까지'); // "12월 18일까지" → 큰 글씨 12월 18일 + 작은 "까지"
+    const hero = (m[1] || pick).trim(), unit = m[2] || (till ? '까지' : '');
+    return { hero, unit, topic: title.replace(/\n/g, ' ').replace(pick + (till ? '까지' : ''), '').replace(/\s+/g, ' ').trim() || title.replace(/\n/g, ' ') };
 }
 
 function fit(ctx: SKRSContext2D, text: string, size: number, max: number, weight = 'bold') {
@@ -52,7 +53,7 @@ function pill(ctx: SKRSContext2D, x: number, y: number, text: string, size: numb
     return w;
 }
 function heroText(ctx: SKRSContext2D, x: number, baseY: number, hero: string, unit: string, size: number, color: string, maxW: number) {
-    const s = fit(ctx, hero, size, maxW - (unit ? size * 0.5 : 0), '900');
+    const s = fit(ctx, hero, size, maxW - (unit ? size * (0.25 + 0.5 * unit.length) : 0), '900'); // 단위 글자 수만큼 폭을 남긴다
     ctx.font = `900 ${s}px ${FONT}`; ctx.fillStyle = color; ctx.fillText(hero, x, baseY);
     if (unit) { const w = ctx.measureText(hero).width; ctx.font = `bold ${Math.round(s * 0.5)}px ${FONT}`; ctx.fillText(unit, x + w + 10, baseY); }
 }
