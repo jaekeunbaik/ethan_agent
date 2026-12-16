@@ -1,0 +1,22 @@
+{
+ "topicId": "earned-income-credit-half",
+ "title": "근로장려금 상반기분 12월 30일까지 지급, 35%·정산·다음 신청 3월 15일 (2026)",
+ "category": "정부지원금",
+ "createdAt": "2026-12-17",
+ "deadline": "2027-03-15",
+ "cover": {"title": "근로장려금\n상반기분 지급", "subtitle": "12월 30일까지 지급, 다음 신청은 3월 15일까지", "hero": "35%"},
+ "sources": [
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2453&cntntsId=7784",
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40397&cntntsId=238977",
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2452&cntntsId=7783"
+ ],
+ "unverified": [
+  "지급 예정일 12월 17일(뉴스 보도만 확인, 국세청 원문 미확인)",
+  "지급액 15만 원 미만이면 12월 미지급·2027년 6월 심사(국세청 원문 미확인)",
+  "상반기분 최대 지급액 115만 원(국세청 원문 미확인)",
+  "2027년 3월 신청 시 소득·재산 기준 금액(안내 페이지는 2025년 기준만 표시)",
+  "2027년 정기신청 기간",
+  "사업소득 병행자의 2027년 9월 정산 세부 내용"
+ ],
+ "selfCheck": "모든 날짜·비율·기준금액은 국세청 3개 안내 페이지에서 확인, 미확인 항목은 본문 제외, 투자·과장 표현 없음, 첫 문장 92자."
+}

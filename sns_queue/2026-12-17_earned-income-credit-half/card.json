@@ -1,0 +1,18 @@
+{
+ "topic": "earned-income-credit-half",
+ "approved": false,
+ "sources": [
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2453&cntntsId=7784",
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40397&cntntsId=238977",
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2452&cntntsId=7783"
+ ],
+ "tags": ["#근로장려금", "#반기신청", "#정부지원금", "#생활정보"],
+ "thread_text": "근로장려금 반기신청 상반기분은 12월 30일까지 지급돼요. 연간 산정액의 35%를 먼저 받고, 2027년 6월에 정산해 추가 환급 또는 환수가 있어요. 하반기분 반기신청은 2027년 3월 1일부터 15일까지예요. 내 상황별 확인은 홈택스에서 하세요.\n\n자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "근로장려금 상반기분은 12월 30일까지 지급되고, 연간 산정액의 35%를 먼저 받아요. 다음 반기신청은 2027년 3월 1일~15일. 자세한 내용은 블로그에서 확인하세요. #근로장려금 #반기신청 #정부지원금 #국세청 #홈택스 #생활정보",
+ "slides": [
+  {"slideNumber": 1, "type": "COVER", "title": "근로장려금\n상반기분 지급", "subtitle": "12월 30일까지 지급, 35%"},
+  {"slideNumber": 2, "type": "BODY", "title": "얼마나 받나요", "contentLines": ["상반기분: 연간 산정액의 35%", "하반기분: 나머지 금액", "2027년 6월에 정산해요", "추가 환급·환수가 있을 수 있어요"]},
+  {"slideNumber": 3, "type": "BODY", "title": "다음 신청 일정", "contentLines": ["반기신청 하반기분", "2027.3.1.~3.15.", "근로소득자 대상이에요", "사업소득이 있으면 정기신청"]},
+  {"slideNumber": 4, "type": "CTA", "title": "신청 방법 확인", "subtitle": "블로그에서 자세히 보세요", "contentLines": ["홈택스·ARS 신청 방법", "가구 유형별 소득 기준", "자주 하는 실수 체크"]}
+ ]
+}
