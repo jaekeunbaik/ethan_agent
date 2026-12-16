@@ -177,6 +177,18 @@
    "hash": "048559502a1f",
    "remote": "15801b1b70a5",
    "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@b002a870a6ed71dab36737b9ba63c5be29c8f75e/blog_assets/2026-12-12_gov-benefit-lookup-c1582214.jpg"
+  },
+  "2026-12-17_earned-income-credit-half": {
+   "title": "근로장려금 상반기분 12월 30일까지 지급, 35%·정산·다음 신청 3월 15일 (2026)",
+   "category": "정부지원금",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@4169ac76c2b9a18b7c6e12b63abf2a38ebebfad7/blog_assets/2026-12-17_earned-income-credit-half-9b2468a2.jpg",
+   "at": "2026-12-17T00:00:00.000Z",
+   "id": "3994070716490630140",
+   "url": "https://e-dohan.blogspot.com/2026/12/earned-income-credit-half.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "a3543340b97c",
+   "remote": "c3ffb8c2507c"
   }
  },
  "failed": {}
