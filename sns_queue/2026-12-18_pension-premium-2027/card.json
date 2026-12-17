@@ -1,0 +1,17 @@
+{
+ "topic": "pension-premium-2027",
+ "approved": false,
+ "sources": [
+  "https://www.mohw.go.kr/menu.es?mid=a10714060000",
+  "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do"
+ ],
+ "tags": ["#국민연금", "#보험료율", "#연금개혁", "#생활정보"],
+ "thread_text": "국민연금 보험료율은 2026년 9.5%, 2027년 10%로 매년 0.5%p씩 올라 2033년 13%가 돼요. 직장인은 본인과 회사가 절반씩, 지역가입자는 전액 본인이 내요. 내 고지액은 국민연금공단에서 확인하세요.\n\n자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "국민연금 보험료율 2026년 9.5%, 2027년 10%, 2033년 13%. 직장인은 절반씩, 지역가입자는 전액 본인 부담. 자세한 내용은 블로그에서 확인하세요. #국민연금 #보험료율 #연금개혁 #직장인 #생활정보",
+ "slides": [
+  {"slideNumber": 1, "type": "COVER", "title": "국민연금\n보험료율 10%", "subtitle": "2027년 한 단계 더 오릅니다"},
+  {"slideNumber": 2, "type": "BODY", "title": "연도별 보험료율", "contentLines": ["2025년까지 9%", "2026년 9.5%", "2027년 10.0%", "2033년 13.0%"]},
+  {"slideNumber": 3, "type": "BODY", "title": "누가 얼마나 내나요", "contentLines": ["직장인: 본인과 회사 절반씩", "지역가입자: 전액 본인", "월 309만 원 예시 계산", "직장인 본인 15만 4,500원"]},
+  {"slideNumber": 4, "type": "CTA", "title": "내 보험료 확인", "subtitle": "블로그에서 자세히 보세요", "contentLines": ["보험료율 연도별 일정", "가입자 유형별 부담", "자주 하는 오해 체크"]}
+ ]
+}

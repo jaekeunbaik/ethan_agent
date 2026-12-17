@@ -1,0 +1,19 @@
+{
+ "topicId": "pension-premium-2027",
+ "title": "2027 국민연금 보험료율 10%, 직장인·지역가입자 월 부담 정리",
+ "category": "연금·복지",
+ "createdAt": "2026-12-18",
+ "deadline": null,
+ "cover": {"title": "2027 국민연금\n보험료율 10%", "subtitle": "9.5%에서 0.5%p 인상, 2033년 13%", "hero": "10%"},
+ "sources": [
+  "https://www.mohw.go.kr/menu.es?mid=a10714060000",
+  "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do",
+  "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1488390&act=view"
+ ],
+ "unverified": [
+  "2027년 10% 적용 시작 시점(1월분 보험료부터인지) - 공식 페이지에 명시 없어 본문에서 제외",
+  "2027년 7월 이후 기준소득월액 상·하한(미고시)",
+  "309만 원 기준 2027년 증가액은 직접 계산 예시(공식 수치 아님, 본문에 명시)"
+ ],
+ "selfCheck": "요율 9.5%→10.0%→13.0%와 절반 부담, 상·하한 659만/41만은 복지부·공단 원문 확인. 시행 월은 제외, 계산표는 직접 계산으로 명시, 투자·단정 표현 없음."
+}
