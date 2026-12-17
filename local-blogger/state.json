@@ -189,6 +189,18 @@
    "draft": false,
    "hash": "a3543340b97c",
    "remote": "c3ffb8c2507c"
+  },
+  "2026-12-18_pension-premium-2027": {
+   "title": "2027 국민연금 보험료율 10%, 직장인·지역가입자 월 부담 정리",
+   "category": "연금·복지",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@e80a1410faa2b78d91da4c487ac9147b231e243d/blog_assets/2026-12-18_pension-premium-2027-746f9c6c.jpg",
+   "at": "2026-12-18T00:00:00.000Z",
+   "id": "564463799127783668",
+   "url": "https://e-dohan.blogspot.com/2026/12/pension-premium-2027.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "18cea2aa1939",
+   "remote": "647b4c49807c"
   }
  },
  "failed": {}
