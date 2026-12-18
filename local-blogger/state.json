@@ -16,9 +16,9 @@
    "at": "2026-11-29T00:32:21.612Z",
    "id": "207256943785257580",
    "status": "LIVE",
-   "hash": "8e4381d15ec6",
+   "hash": "4cd826e08ebd",
    "url": "https://e-dohan.blogspot.com/2026/11/12-18-2026.html",
-   "remote": "feffadf73d32",
+   "remote": "ee9b6520bd92",
    "category": "연말정산·세금",
    "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@a31e430b3c3580679fedf545b733743c26800e72/blog_assets/2026-11-28_yearend-preview-ae00e1f1.jpg"
   },
@@ -67,8 +67,8 @@
    "url": "https://e-dohan.blogspot.com/2026/12/small-biz-voucher.html",
    "status": "LIVE",
    "draft": false,
-   "hash": "dd2cc1a21c51",
-   "remote": "19479f9ae275"
+   "hash": "6df1435224e4",
+   "remote": "d993ddcb9b37"
   },
   "2026-12-04_benefit-alert-auto-apply": {
    "title": "정부24 혜택알리미 자동 신청 12월 1일 시범운영, 대상 19개 혜택 (2026)",
@@ -201,6 +201,18 @@
    "draft": false,
    "hash": "18cea2aa1939",
    "remote": "647b4c49807c"
+  },
+  "2026-12-19_culture-nuri-card-expiry": {
+   "title": "문화누리카드 2026 사용기한 12월 31일, 지원금 15만 원 체크",
+   "category": "정부지원금",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@3874ffebdeb73c339099c003eb8cddb53b0e54cd/blog_assets/2026-12-19_culture-nuri-card-expiry-152c6447.jpg",
+   "at": "2026-12-19T00:00:00.000Z",
+   "id": "7239203130155606145",
+   "url": "https://e-dohan.blogspot.com/2026/12/culture-nuri-card-expiry.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "8b2bb19ea235",
+   "remote": "0ab1f88fc768"
   }
  },
  "failed": {}
