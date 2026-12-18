@@ -1,0 +1,15 @@
+{
+ "topic": "culture-nuri-card-expiry",
+ "approved": false,
+ "sources": ["https://www.mcst.go.kr/site/s_policy/subPolicy/cultureart/cultureart06.jsp"],
+ "tags": ["#문화누리카드", "#정부지원금", "#12월31일", "#생활정보"],
+ "thread_text": "문화누리카드 2026년 사용 기간은 12월 31일까지예요. 기초생활수급자·차상위계층 대상, 1인 연 15만 원(생애주기별 1만 원 추가). 발급 기간은 11월 30일에 끝났어요. 연말 전에 가족 카드 잔액부터 확인해 보세요. (문화체육관광부 안내 기준)\n자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "문화누리카드 사용 기간은 12월 31일까지! 가족 카드 잔액부터 확인해 보세요. 기초생활수급자·차상위계층 대상, 1인 연 15만 원입니다. #문화누리카드 #정부지원금 #12월31일 #생활정보 #통합문화이용권 #연말체크",
+ "slides": [
+  { "slideNumber": 1, "type": "COVER", "title": "문화누리카드\n12월 31일까지", "subtitle": "연말 전 잔액 확인하세요" },
+  { "slideNumber": 2, "type": "BODY", "title": "누가 대상인가요", "contentLines": ["기초생활수급자·차상위계층", "만 6세 이상", "2020년 12월 31일 이전 출생"] },
+  { "slideNumber": 3, "type": "BODY", "title": "지원 금액", "contentLines": ["기본 1인당 연 15만 원", "생애주기별 추가 1만 원", "예산 소진 시 기본 15만 원만"] },
+  { "slideNumber": 4, "type": "BODY", "title": "날짜 체크", "contentLines": ["사용 기간 2026.12.31.까지", "카드 발급 11.30. 종료", "온라인 재발급 12.15. 종료"] },
+  { "slideNumber": 5, "type": "CTA", "title": "자세한 내용은 블로그에서", "subtitle": "e-dohan.blogspot.com", "contentLines": ["내년 자동 재충전 조건", "자주 하는 실수", "연말 체크리스트"] }
+ ]
+}
