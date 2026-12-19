@@ -213,6 +213,18 @@
    "draft": false,
    "hash": "8b2bb19ea235",
    "remote": "0ab1f88fc768"
+  },
+  "2026-12-20_yearend-2026-changes": {
+   "title": "2026년 귀속 연말정산 달라진 점, 카드공제 한도·보육수당·학원비 (2027년 1월)",
+   "category": "연말정산·세금",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@9e219b4872a4665b7c855b1de02823f2b62949a3/blog_assets/2026-12-20_yearend-2026-changes-7fdc4d48.jpg",
+   "at": "2026-12-20T00:00:00.000Z",
+   "id": "8799323198582603216",
+   "url": "https://e-dohan.blogspot.com/2026/12/yearend-2026-changes.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "efe508f160c4",
+   "remote": "02bbb60fe43b"
   }
  },
  "failed": {}
