@@ -225,6 +225,18 @@
    "draft": false,
    "hash": "efe508f160c4",
    "remote": "02bbb60fe43b"
+  },
+  "2026-12-25_housing-2027-youth-loan": {
+   "title": "청년 전월세대출 만 39세까지 확대, 2027 주거지원 달라지는 점",
+   "category": "주거·부동산",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@27ccc0d32231706fb987009a9e26a3e1e74a706e/blog_assets/2026-12-25_housing-2027-youth-loan-602a3300.jpg",
+   "at": "2026-12-25T00:00:00.000Z",
+   "id": "6655379247522898163",
+   "url": "https://e-dohan.blogspot.com/2026/12/housing-2027-youth-loan.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "cba62f67c914",
+   "remote": "2a98d8f88f10"
   }
  },
  "failed": {}
