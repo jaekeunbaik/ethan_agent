@@ -1,0 +1,19 @@
+{
+  "topicId": "housing-2027-youth-loan",
+  "title": "청년 전월세대출 만 39세까지 확대, 2027 주거지원 달라지는 점",
+  "category": "주거·부동산",
+  "createdAt": "2026-12-25",
+  "deadline": null,
+  "cover": { "title": "청년 전월세대출\n만 39세까지", "subtitle": "2027 주거지원 계획 한눈에", "hero": "만 39세" },
+  "sources": [
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148978501",
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148978499"
+  ],
+  "unverified": [
+    "대출·월세지원·세액공제별 구체적 시행일과 신청 절차(발표문에 '내년'으로만 표기)",
+    "국토교통부·주택도시기금 원문 공지(해당 사이트가 이 환경에서 접속 불가해 정책브리핑 게시본으로만 확인)",
+    "청년 버팀목 대출 금리·한도 변동 여부(언론 보도에만 있어 본문에서 제외)",
+    "월세 세액공제 한도 확대의 적용 귀속연도"
+  ],
+  "selfCheck": "모든 금액·연령·비율을 정책브리핑 2건(2026.12.22)에서 대조, 발표 계획임과 시행일 미확정을 본문에 명시, 투자·단정 표현 없음"
+}

@@ -1,0 +1,18 @@
+{
+  "topic": "housing-2027-youth-loan",
+  "approved": false,
+  "sources": [
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148978501",
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148978499"
+  ],
+  "tags": ["#청년대출", "#전세대출", "#주거지원", "#생활정보"],
+  "thread_text": "12월 22일 발표된 2027년 주거 지원 계획입니다. 청년 버팀목 전세대출과 보증부 월세대출 연령이 만 39세 이하로 넓어지고, 청년월세 특별지원 소득요건은 중위소득 60%에서 100%로 완화됩니다. 세부 시행일은 아직 공지 전이니 운영 기관 안내를 확인하세요.\n자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+  "insta_caption": "청년 전월세대출 연령이 만 39세 이하로 넓어진다는 발표가 나왔어요. 보증금 기준과 월세 지원 변화를 정리했어요. 시행일은 공지 확인이 필요해요.\n#청년대출 #전세대출 #월세지원 #주거지원 #2027달라지는것 #생활정보",
+  "slides": [
+    { "slideNumber": 1, "type": "COVER", "title": "청년 전월세대출\n만 39세까지", "subtitle": "2027 주거지원 발표 정리" },
+    { "slideNumber": 2, "type": "BODY", "title": "지원 연령이 넓어져요", "contentLines": ["청년 버팀목 전세대출", "청년 보증부 월세대출", "만 19~34세에서", "만 39세 이하로 확대"] },
+    { "slideNumber": 3, "type": "BODY", "title": "보증금 기준도 올라요", "contentLines": ["일반 버팀목 수도권 4억", "일반 버팀목 지방 3억", "청년 월세대출 보증금", "6,500만 원에서 1억 원"] },
+    { "slideNumber": 4, "type": "BODY", "title": "월세 지원도 넓어져요", "contentLines": ["청년월세 특별지원", "소득요건 중위 60%에서", "100%로 완화 발표", "시행일은 공지 확인"] },
+    { "slideNumber": 5, "type": "CTA", "title": "자세한 내용은 블로그에서", "subtitle": "e-dohan.blogspot.com", "contentLines": ["연령·보증금 기준 변화표", "전세임대·주거급여 변화", "내 경우 확인하는 순서"] }
+  ]
+}
