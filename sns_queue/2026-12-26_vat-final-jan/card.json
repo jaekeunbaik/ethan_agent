@@ -1,0 +1,14 @@
+{
+ "topic": "vat-final-jan",
+ "approved": false,
+ "sources": ["https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2279&cntntsId=7694", "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2279&cntntsId=7693"],
+ "tags": ["#부가세", "#확정신고", "#개인사업자", "#생활정보"],
+ "thread_text": "개인 일반과세자·간이과세자 부가세 확정신고·납부는 2027년 1월 1일~1월 25일(월)까지예요. 개인 일반사업자는 2026년 7~12월분, 간이과세자는 1년분을 신고합니다. 10월 예정고지 세액은 확정신고 때 빼고 계산해요. 자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "부가세 확정신고 1월 25일(월)까지. 일반과세자 7~12월분, 간이과세자 1년분, 예정고지 세액은 차감. #부가세 #확정신고 #개인사업자 #간이과세자 #일반과세자 #생활정보",
+ "slides": [
+  {"slideNumber": 1, "type": "COVER", "title": "부가세 확정신고\n1월 25일까지", "subtitle": "개인사업자 대상 기간 정리"},
+  {"slideNumber": 2, "type": "BODY", "title": "신고·납부 기간", "contentLines": ["2027년 1월 1일~1월 25일(월)", "개인 일반: 2026년 7~12월분", "간이과세자: 2026년 1년분"]},
+  {"slideNumber": 3, "type": "BODY", "title": "예정고지 세액", "contentLines": ["10월 예정고지 세액은 차감", "고지액 50만 원 미만은 제외", "예정고지는 직전 납부세액의 50%"]},
+  {"slideNumber": 4, "type": "CTA", "title": "자세한 내용은 블로그에서", "subtitle": "e-dohan.blogspot.com", "contentLines": ["일반·간이과세자 계산 차이", "신고 전 준비 순서", "자주 하는 실수"]}
+ ]
+}

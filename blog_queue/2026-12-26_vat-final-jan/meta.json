@@ -1,0 +1,20 @@
+{
+ "topicId": "vat-final-jan",
+ "title": "부가세 확정신고 2027년 1월 25일까지, 개인사업자 대상 기간·예정고지 정리",
+ "category": "사업자·입찰",
+ "cover": {"title": "부가세 확정신고\n1월 25일까지", "subtitle": "대상 기간과 예정고지 차감 정리", "hero": "1.25"},
+ "createdAt": "2026-12-26",
+ "deadline": "2027-01-25",
+ "sources": [
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2279&cntntsId=7694",
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2279&cntntsId=7693",
+  "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2279&cntntsId=7695"
+ ],
+ "unverified": [
+  "신고·납부기한이 토·일·공휴일일 때 다음 영업일로 연장되는 규정(국세청 해당 페이지에 없어 본문에서 제외; 2027.1.25는 월요일이라 해당 없음)",
+  "무신고·납부지연 가산세 구체 비율",
+  "홈택스 전자신고 세부 절차와 전자신고 세액공제 금액·한도",
+  "2027년 1월 기한 연장 등 특례 공지 여부(국세청 개별 공지 미확인)"
+ ],
+ "selfCheck": "기한·과세기간·예정고지 50%·50만 원 미만 제외·간이과세 세율/공제는 국세청 안내 3개 페이지에서 확인. 1.25 요일은 달력 계산. 가산세율·연장규정은 본문 제외."
+}
