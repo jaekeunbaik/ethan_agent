@@ -1,0 +1,14 @@
+{
+ "topic": "welfare-auto-apply-2027",
+ "approved": false,
+ "sources": ["https://mohw.go.kr/board.es?act=view&bid=0027&list_no=1492352&mid=a10503010100", "https://mohw.go.kr/board.es?act=view&bid=0027&cg_code=&list_no=1492590&mid=a10503010100&tag="],
+ "tags": ["#신청주의", "#아동수당", "#기초연금", "#생활정보"],
+ "thread_text": "2027년 1월 21일부터 복지급여 신청주의 개선이 시행될 예정이에요. 아동수당·부모급여·첫만남이용권은 신청 절차가 폐지되고, 기초연금·장애인연금은 자격이 확인되면 신청으로 간주됩니다. 세부 절차는 시행령 확정 과정에서 바뀔 수 있어요. 자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "복지급여 신청주의 개선, 2027년 1월 21일 시행 예정. 아동수당·부모급여·첫만남이용권 신청 폐지, 기초연금·장애인연금 신청 간주. #신청주의 #아동수당 #부모급여 #기초연금 #장애인연금 #생활정보",
+ "slides": [
+  {"slideNumber": 1, "type": "COVER", "title": "복지급여 신청 폐지\n1월 21일 시행", "subtitle": "달라지는 점 정리"},
+  {"slideNumber": 2, "type": "BODY", "title": "아동수당·부모급여", "contentLines": ["첫만남이용권도 신청 절차 폐지", "지급 시기는 출생월 기준", "계좌 확인 동의서로 지급 가능"]},
+  {"slideNumber": 3, "type": "BODY", "title": "기초연금·장애인연금", "contentLines": ["정부 정보로 자격이 확인되면", "신청한 것으로 간주", "필요 서류는 낼 수 있어요"]},
+  {"slideNumber": 4, "type": "CTA", "title": "자세한 내용은 블로그에서", "subtitle": "e-dohan.blogspot.com", "contentLines": ["급여별 달라지는 점 표", "지금 해야 할 일", "자주 하는 오해"]}
+ ]
+}
