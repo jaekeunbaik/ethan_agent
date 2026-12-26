@@ -249,6 +249,18 @@
    "draft": false,
    "hash": "5b64125addd1",
    "remote": "dce256944ba8"
+  },
+  "2026-12-27_welfare-auto-apply-2027": {
+   "title": "복지급여 신청주의 개선 2027년 1월 21일 시행, 아동수당·기초연금 달라지는 점",
+   "category": "연금·복지",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@8afea89bee4d33563354e26a9c3baa45ad5aaae8/blog_assets/2026-12-27_welfare-auto-apply-2027-3685eabe.jpg",
+   "at": "2026-12-27T00:00:00.000Z",
+   "id": "3506808618414273393",
+   "url": "https://e-dohan.blogspot.com/2026/12/welfare-auto-apply-2027.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "3d8e06613da2",
+   "remote": "2679bf278000"
   }
  },
  "failed": {}
