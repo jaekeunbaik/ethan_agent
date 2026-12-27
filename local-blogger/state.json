@@ -261,6 +261,18 @@
    "draft": false,
    "hash": "3d8e06613da2",
    "remote": "2679bf278000"
+  },
+  "2026-12-28_gold-price-2026-w53": {
+   "title": "금시세 12월 넷째 주(12.21~12.24) 1돈 가격 정리",
+   "category": "금시세",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@be4d6195dadc5f08eea64c55b4d94d592cd15bb7/blog_assets/2026-12-28_gold-price-2026-w53-e2a69c31.jpg",
+   "at": "2026-12-28T00:00:00.000Z",
+   "id": "2912712676023613009",
+   "url": "https://e-dohan.blogspot.com/2026/12/gold-price-2026-w53.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "fb29c1a40f5a",
+   "remote": "8ac1ab373f73"
   }
  },
  "failed": {}
