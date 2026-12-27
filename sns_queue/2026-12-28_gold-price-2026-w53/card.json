@@ -1,0 +1,14 @@
+{
+ "topic": "gold-price-2026-w53",
+ "approved": false,
+ "sources": ["https://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201050201"],
+ "tags": ["#금시세", "#KRX금시장", "#금값", "#생활정보"],
+ "thread_text": "KRX 금시장 12월 24일 종가 기준 금 1g은 157,540원, 1돈(3.75g) 환산 약 590,775원이에요. 지난주 마지막 거래일(12월 18일) 159,270원보다 1,730원 낮았습니다. 투자 판단의 근거가 아닌 참고 정보예요. 자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "KRX 금시장 12월 24일 종가 1g 157,540원, 1돈 환산 약 59만 775원. 지난주 마지막 거래일 대비 -1,730원. 참고 정보이며 투자 판단은 본인 책임입니다. #금시세 #KRX금시장 #금값 #1돈 #금시세정리 #생활정보",
+ "slides": [
+  {"slideNumber": 1, "type": "COVER", "title": "금시세 12월 넷째 주\n1돈 가격 정리", "subtitle": "KRX 금시장 12.24 종가 기준"},
+  {"slideNumber": 2, "type": "BODY", "title": "이번 주 종가", "contentLines": ["1g: 157,540원", "1돈(3.75g): 약 590,775원", "기준: 12월 24일 종가"]},
+  {"slideNumber": 3, "type": "BODY", "title": "지난주와 비교", "contentLines": ["지난주 12.18 종가 159,270원", "이번 주 157,540원", "변동 -1,730원(-1.09%)"]},
+  {"slideNumber": 4, "type": "CTA", "title": "자세한 내용은 블로그에서", "subtitle": "e-dohan.blogspot.com", "contentLines": ["일별 종가 흐름 표", "금 사는 방법 3가지", "시세 볼 때 체크리스트"]}
+ ]
+}
