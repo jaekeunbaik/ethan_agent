@@ -273,7 +273,20 @@
    "draft": false,
    "hash": "fb29c1a40f5a",
    "remote": "8ac1ab373f73"
+  },
+  "2026-12-29_yearend-bulk-consent": {
+   "title": "연말정산 일괄제공 동의 1월 19일까지, 홈택스 신청 방법 (2027)",
+   "category": "연말정산·세금",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@b48338bdcdbe19a2b18749ad0e3fbb1211faff84/blog_assets/2026-12-29_yearend-bulk-consent-25c982a4.jpg",
+   "at": "2026-12-29T00:00:00.000Z",
+   "id": "3192083763437066739",
+   "url": "https://e-dohan.blogspot.com/2026/12/yearend-bulk-consent.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "75ad973aa690",
+   "remote": "49eaa23eba9a"
   }
  },
- "failed": {}
+ "failed": {},
+ "adsenseNotified": true
 }
