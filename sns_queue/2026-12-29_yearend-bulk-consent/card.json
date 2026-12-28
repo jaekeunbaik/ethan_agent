@@ -1,0 +1,15 @@
+{
+ "topic": "yearend-bulk-consent",
+ "approved": false,
+ "sources": ["https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356610"],
+ "tags": ["#연말정산", "#일괄제공", "#홈택스", "#생활정보"],
+ "thread_text": "연말정산 자료 일괄제공 동의는 2027년 1월 19일까지예요. 홈택스·모바일 홈택스에서 본인인증 후 동의하면 국세청이 공제자료를 회사에 보내 줍니다. 부양가족도 1월 19일까지 동의해야 하고, 같은 회사에 계속 다니면 매년 다시 동의할 필요는 없어요. (국세청 2026.12.2. 안내 기준)\n자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "연말정산 자료 일괄제공 동의, 1월 19일까지예요. 홈택스에서 한 번이면 끝! 부양가족 동의도 잊지 마세요. #연말정산 #일괄제공 #홈택스 #생활정보 #직장인 #세액공제",
+ "slides": [
+  { "slideNumber": 1, "type": "COVER", "title": "연말정산 자료\n일괄제공 동의", "subtitle": "2027년 1월 19일까지" },
+  { "slideNumber": 2, "type": "BODY", "title": "핵심 일정", "contentLines": ["근로자 동의 12.1~1.19", "회사 명단 등록 1.14까지", "국세청 자료 제공 1.20~22", "부양가족 동의도 1.19까지"] },
+  { "slideNumber": 3, "type": "BODY", "title": "동의 방법", "contentLines": ["홈택스 연말정산 간소화 메뉴", "일괄제공 근로자용 동의 선택", "공인·간편·문자 인증 가능", "계속 근무 시 한 번이면 충분"] },
+  { "slideNumber": 4, "type": "BODY", "title": "놓치기 쉬운 점", "contentLines": ["이직하면 다시 동의 필요", "원치 않으면 직접 취소", "부양가족 소득 100만 원 초과", "하면 자료 제공 안 돼요"] },
+  { "slideNumber": 5, "type": "CTA", "title": "자세한 내용은 블로그에서", "subtitle": "e-dohan.blogspot.com", "contentLines": ["동의 메뉴 경로", "부양가족 소득 기준", "자주 하는 실수"] }
+ ]
+}
