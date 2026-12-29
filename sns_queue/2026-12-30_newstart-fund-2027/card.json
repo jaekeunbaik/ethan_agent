@@ -1,0 +1,15 @@
+{
+ "topic": "newstart-fund-2027",
+ "approved": false,
+ "sources": ["https://fsc.go.kr/no010101/88308", "https://www.korea.kr/multi/mediaNewsView.do?newsId=148978094"],
+ "tags": ["#새출발기금", "#소상공인", "#채무조정", "#자영업자", "#생활정보"],
+ "thread_text": "새출발기금 신청기간이 2027년 12월 31일까지 1년 연장됐어요. 지원 대상 사업 영위 기간도 2020년 4월~2026년 6월로 넓어졌고, 2027년 예산은 7,000억 원으로 편성됐습니다. 개인별 요건은 공식 안내에서 확인하세요. 자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "새출발기금 신청기간이 2027년 12월 31일까지 1년 연장됐어요. 사업 영위 기간 2020년 4월~2026년 6월로 대상도 확대. 자세한 내용은 블로그에서 확인하세요.\n#새출발기금 #소상공인 #채무조정 #자영업자 #생활정보 #EDOHAN",
+ "slides": [
+  {"slideNumber": 1, "type": "COVER", "title": "새출발기금\n1년 연장", "subtitle": "신청기간 2027년 12월 31일까지"},
+  {"slideNumber": 2, "type": "BODY", "title": "무엇이 달라졌나", "contentLines": ["신청기간 2027년 말까지", "사업 영위 기간 확대", "2020년 4월~2026년 6월", "2027년 예산 7,000억 원"]},
+  {"slideNumber": 3, "type": "BODY", "title": "채무조정 내용", "contentLines": ["이자율 인하, 상환기간 연장", "원금 감면, 분할 상환", "재기지원사업 연계", "세부 조건은 공식 안내 확인"]},
+  {"slideNumber": 4, "type": "BODY", "title": "문의처", "contentLines": ["새출발기금 1660-1378", "서민금융종합상담 1397", "홈페이지 newstartfund.or.kr"]},
+  {"slideNumber": 5, "type": "CTA", "title": "블로그에서 더 보기", "subtitle": "e-dohan.blogspot.com", "contentLines": ["달라진 점 표로 정리", "신청 전 준비 순서", "자주 하는 실수와 체크리스트"]}
+ ]
+}
