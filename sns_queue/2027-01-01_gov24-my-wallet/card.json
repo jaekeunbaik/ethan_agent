@@ -1,0 +1,68 @@
+{
+ "topic": "gov24-my-wallet",
+ "approved": false,
+ "sources": [
+  "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=132257",
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148979115"
+ ],
+ "tags": [
+  "#정부24",
+  "#내지갑",
+  "#상훈조회",
+  "#생활정보"
+ ],
+ "thread_text": "2027년 1월 1일부터 정부24 앱 '내 지갑'에서 공공서비스 60종을 한곳에서 볼 수 있어요. 새로 대한민국 상훈 조회가 추가돼 받은 훈장·표창 이력을 확인할 수 있습니다. 2008년 이전 이력은 조회가 제한될 수 있어요. 자세한 일정과 방법은 블로그에 정리했어요 → e-dohan.blogspot.com",
+ "insta_caption": "새해부터 정부24 앱 '내 지갑'에 공공서비스 60종이 모입니다. 대한민국 상훈 조회도 새로 추가됐어요. 자세한 내용은 블로그에서 확인하세요.\n#정부24 #내지갑 #상훈 #행정안전부 #새해달라지는것 #생활정보 #EDOHAN",
+ "slides": [
+  {
+   "slideNumber": 1,
+   "type": "COVER",
+   "title": "정부24 내 지갑\n60종 한곳에",
+   "subtitle": "2027년 1월 1일부터"
+  },
+  {
+   "slideNumber": 2,
+   "type": "BODY",
+   "title": "무엇이 달라지나",
+   "contentLines": [
+    "1월 1일부터 내 지갑 확대",
+    "공공서비스 총 60종 제공",
+    "신원·자격, 내 문서, 생활혜택",
+    "대한민국 상훈 조회 추가"
+   ]
+  },
+  {
+   "slideNumber": 3,
+   "type": "BODY",
+   "title": "상훈 조회 유의점",
+   "contentLines": [
+    "훈장·표창 수여 이력 확인",
+    "증명은 상훈수여증명서",
+    "2008년 이후 수여자 우선",
+    "이전 이력은 조회 제한 가능"
+   ]
+  },
+  {
+   "slideNumber": 4,
+   "type": "BODY",
+   "title": "이용 순서",
+   "contentLines": [
+    "정부24 앱 실행",
+    "본인 계정으로 로그인",
+    "내 지갑 메뉴 선택",
+    "필요한 항목 확인"
+   ]
+  },
+  {
+   "slideNumber": 5,
+   "type": "CTA",
+   "title": "블로그에서 더 보기",
+   "subtitle": "e-dohan.blogspot.com",
+   "contentLines": [
+    "내 지갑 이용 방법",
+    "상훈 조회 유의점",
+    "이용 전 체크리스트"
+   ]
+  }
+ ]
+}

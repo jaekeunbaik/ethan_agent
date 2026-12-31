@@ -1,0 +1,22 @@
+{
+ "topicId": "gov24-my-wallet",
+ "title": "정부24 '내 지갑' 60종 서비스, 2027년 1월 1일부터 이용 방법",
+ "category": "생활행정",
+ "createdAt": "2027-01-01",
+ "deadline": null,
+ "cover": {
+  "title": "정부24 내 지갑\n60종 한곳에",
+  "subtitle": "2027년 1월 1일부터, 상훈 조회 추가",
+  "hero": "60종"
+ },
+ "sources": [
+  "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=132257",
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148979115"
+ ],
+ "unverified": [
+  "60종의 분야별 개수·세부 목록 - 정책브리핑 기사에만 있어 본문 제외",
+  "각 서비스의 이용 조건·대상 - 보도자료에 명시 없음, 본문 제외",
+  "앱 최신 버전/기기 요건 - 미확인, 일반 안내만 기재"
+ ],
+ "selfCheck": "시행일·60종·상훈 기능·제한사항·이용 4단계는 행안부 보도자료 원문(mois.go.kr)에서 확인, 분야별 개수는 제외, 단정·과장 없음"
+}
