@@ -4,10 +4,10 @@
    "title": "에너지바우처 신청 마감 12월 31일, 대상과 신청 방법 총정리 (2026)",
    "at": "2026-11-28T04:59:27.277Z",
    "id": "6866125762890402531",
-   "hash": "5aa64b1cd606",
+   "hash": "0e94363249a4",
    "url": "https://e-dohan.blogspot.com/2026/11/12-31-2026.html",
    "status": "LIVE",
-   "remote": "c6df7151017f",
+   "remote": "21c0fa10a107",
    "category": "정부지원금",
    "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@a31e430b3c3580679fedf545b733743c26800e72/blog_assets/2026-11-28-702aa24e.jpg"
   },
@@ -209,10 +209,10 @@
    "at": "2026-12-19T00:00:00.000Z",
    "id": "7239203130155606145",
    "url": "https://e-dohan.blogspot.com/2026/12/culture-nuri-card-expiry.html",
-   "status": "SCHEDULED",
+   "status": "LIVE",
    "draft": false,
-   "hash": "8b2bb19ea235",
-   "remote": "0ab1f88fc768"
+   "hash": "09e9c0da0744",
+   "remote": "a90527d33ad3"
   },
   "2026-12-20_yearend-2026-changes": {
    "title": "2026년 귀속 연말정산 달라진 점, 카드공제 한도·보육수당·학원비 (2027년 1월)",
@@ -297,6 +297,18 @@
    "draft": false,
    "hash": "8d3efbf5a3d9",
    "remote": "24c72db8c7d0"
+  },
+  "2027-01-01_gov24-my-wallet": {
+   "title": "정부24 '내 지갑' 60종 서비스, 2027년 1월 1일부터 이용 방법",
+   "category": "생활행정",
+   "cover": "https://cdn.jsdelivr.net/gh/jaekeunbaik/ethan_agent@c02d9f12b4b8f8bfa6b60bbda725899e6e8c469f/blog_assets/2027-01-01_gov24-my-wallet-0fe137cc.jpg",
+   "at": "2027-01-01T00:00:00.000Z",
+   "id": "5576273310414737388",
+   "url": "https://e-dohan.blogspot.com/2027/01/gov24-my-wallet.html",
+   "status": "SCHEDULED",
+   "draft": false,
+   "hash": "537875db171e",
+   "remote": "303a7ba55962"
   }
  },
  "failed": {},
